@@ -128,7 +128,7 @@ public class Magnet extends ItemDE implements IBauble, IConfigurableItem {
         if (IConfigurableItem.ProfileHelper.getBoolean(stack, References.MAGNET_SNEAK, true) && entity.isSneaking()) {
             return;
         }
-        if (BOTANIA_LOADED && hasSolegnoliaAround(player)) {
+        if (BOTANIA_LOADED && SubTileSolegnolia.hasSolegnoliaAround(player)) {
             return;
         }
 
@@ -236,11 +236,6 @@ public class Magnet extends ItemDE implements IBauble, IConfigurableItem {
                 orb.setDead();
             }
         }
-    }
-
-    @Optional.Method(modid = "Botania")
-    private static boolean hasSolegnoliaAround(EntityPlayer player) {
-        return SubTileSolegnolia.hasSolegnoliaAround(player);
     }
 
     public static boolean isEnabled(ItemStack itemStack) {
