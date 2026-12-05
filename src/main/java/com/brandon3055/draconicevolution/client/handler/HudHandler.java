@@ -59,8 +59,9 @@ public final class HudHandler {
         boolean dashboard = ClientProxy.dashboardLoaded && !(mc.currentScreen instanceof GuiHudConfig);
 
         if (ConfigHandler.hudSettings[10] == 1 && hudList != null
+                && !hudList.isEmpty()
                 && toolTipFadeOut > 0
-                && (!dashboard || DashboardHud.beginInfoBox(resolution))) {
+                && (!ClientProxy.dashboardLoaded || DashboardHud.beginInfoBox(resolution))) {
             int x = (int) (((float) ConfigHandler.hudSettings[0] / 1000F) * (float) width);
             int y = (int) (((float) ConfigHandler.hudSettings[1] / 1000F) * (float) height);
 
