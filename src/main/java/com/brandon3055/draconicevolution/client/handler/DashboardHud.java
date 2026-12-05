@@ -44,7 +44,6 @@ public final class DashboardHud {
     private static final int INFO_ENABLED = 10;
     private static final int ARMOR_ENABLED = 11;
     private static final int ITEM_SIZE = 16;
-    private static final int MAGNET_X = 7;
     private static final String OWN_SETTINGS = "dashboard.element.draconicevolution.own_settings";
     private static final int SAMPLE_SHIELD_CHARGE = 70;
     private static final float SAMPLE_SHIELD_POINTS = 700f;
@@ -65,7 +64,11 @@ public final class DashboardHud {
 
     private static final HudElement MAGNET_ICON = new HudElement(
             "draconicevolution:magnet_icon",
-            (screenWidth, screenHeight) -> new HudBounds(MAGNET_X, (int) (screenHeight * 0.25f), ITEM_SIZE, ITEM_SIZE));
+            (screenWidth, screenHeight) -> new HudBounds(
+                    ItemDisplayManager.ICON_X,
+                    ItemDisplayManager.getIconY(screenHeight),
+                    ITEM_SIZE,
+                    ITEM_SIZE));
 
     private static final RenderItem RENDER_ITEM = new RenderItem();
 
@@ -264,8 +267,8 @@ public final class DashboardHud {
                 mc.fontRenderer,
                 mc.getTextureManager(),
                 new ItemStack(ModItems.magnet),
-                MAGNET_X,
-                (int) (screenHeight * 0.25f));
+                ItemDisplayManager.ICON_X,
+                ItemDisplayManager.getIconY(screenHeight));
         RenderHelper.disableStandardItemLighting();
         GL11.glDisable(GL12.GL_RESCALE_NORMAL);
     }

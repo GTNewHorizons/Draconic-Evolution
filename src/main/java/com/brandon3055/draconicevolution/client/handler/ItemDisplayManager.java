@@ -21,6 +21,7 @@ public final class ItemDisplayManager {
     private static final RenderItem renderItem = new RenderItem();
     private static final FontRenderer fontRenderer = Minecraft.getMinecraft().fontRenderer;
     private static final TextureManager textureManager = Minecraft.getMinecraft().getTextureManager();
+    static final int ICON_X = 7;
 
     private final int ticks;
     private ItemStack itemStack;
@@ -56,8 +57,7 @@ public final class ItemDisplayManager {
 
                 GL11.glPushMatrix();
                 try {
-                    final int y = event.resolution.getScaledHeight();
-                    GL11.glTranslatef(7.0f, y * 0.25f, 0);
+                    GL11.glTranslatef(ICON_X, getIconY(event.resolution.getScaledHeight()), 0);
                     renderItem.renderItemAndEffectIntoGUI(fontRenderer, textureManager, itemStack, 0, 0);
                 } finally {
                     GL11.glPopMatrix();
@@ -68,5 +68,10 @@ public final class ItemDisplayManager {
                 }
             }
         }
+    }
+
+    /** A quarter down the screen, on a whole pixel. */
+    static int getIconY(int screenHeight) {
+        return (int) (screenHeight * 0.25f);
     }
 }
