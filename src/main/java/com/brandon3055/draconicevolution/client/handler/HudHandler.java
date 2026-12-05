@@ -56,10 +56,11 @@ public final class HudHandler {
         final int width = resolution.getScaledWidth();
         final int height = resolution.getScaledHeight();
         FontRenderer fontRenderer = mc.fontRenderer;
+        boolean dashboard = ClientProxy.dashboardLoaded && !(mc.currentScreen instanceof GuiHudConfig);
 
         if (ConfigHandler.hudSettings[10] == 1 && hudList != null
                 && toolTipFadeOut > 0
-                && (!ClientProxy.dashboardLoaded || DashboardHud.beginInfoBox(resolution))) {
+                && (!dashboard || DashboardHud.beginInfoBox(resolution))) {
             int x = (int) (((float) ConfigHandler.hudSettings[0] / 1000F) * (float) width);
             int y = (int) (((float) ConfigHandler.hudSettings[1] / 1000F) * (float) height);
 
@@ -77,19 +78,19 @@ public final class HudHandler {
             } finally {
                 GL11.glDisable(GL11.GL_LIGHTING);
                 GL11.glPopMatrix();
-                if (ClientProxy.dashboardLoaded) DashboardHud.endRender();
+                if (dashboard) DashboardHud.endRender();
             }
         }
 
         if (ConfigHandler.hudSettings[11] == 1 && showShieldHud
-                && (!ClientProxy.dashboardLoaded || DashboardHud.beginArmorHud(resolution))) {
+                && (!dashboard || DashboardHud.beginArmorHud(resolution))) {
             int x = (int) (((float) ConfigHandler.hudSettings[2] / 1000F) * (float) width);
             int y = (int) (((float) ConfigHandler.hudSettings[3] / 1000F) * (float) height);
 
             try {
                 drawArmorHUD(x, y, ConfigHandler.hudSettings[8] == 1, ConfigHandler.hudSettings[5] / 100D);
             } finally {
-                if (ClientProxy.dashboardLoaded) DashboardHud.endRender();
+                if (dashboard) DashboardHud.endRender();
             }
         }
     }
