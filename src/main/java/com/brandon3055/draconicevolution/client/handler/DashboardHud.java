@@ -17,7 +17,6 @@ import org.lwjgl.opengl.GL12;
 import com.brandon3055.draconicevolution.client.utils.GuiHelper;
 import com.brandon3055.draconicevolution.common.ModItems;
 import com.brandon3055.draconicevolution.common.handler.ConfigHandler;
-import com.gtnewhorizon.gtnhlib.util.numberformatting.NumberFormatUtil;
 import com.gtnewhorizons.dashboard.api.HudBounds;
 import com.gtnewhorizons.dashboard.api.HudElement;
 import com.gtnewhorizons.dashboard.api.HudRegistry;
@@ -159,37 +158,55 @@ public final class DashboardHud {
         double scale = ConfigHandler.hudSettings[ARMOR_SCALE] / 100d;
         boolean text = ConfigHandler.hudSettings[ARMOR_TEXT] == 1;
         int left;
-        int width;
+        int right;
         int height;
         if (ConfigHandler.hudSettings[ARMOR_SIDEWAYS] == 1) {
             left = -15;
-            width = 119;
+            right = 104;
             height = text ? 27 : 17;
+            if (text) {
+                FontRenderer font = Minecraft.getMinecraft().fontRenderer;
+                int shieldWidth = font.getStringWidth(getArmorShieldText());
+                // Like drawArmorHUD: shield centered on the bar, entropy ending at its right end, energy from its left
+                int shieldLeft = 52 - shieldWidth / 2;
+                left = Math.min(left, Math.min(shieldLeft, 104 - font.getStringWidth(getArmorEntropyText())));
+                right = Math
+                        .max(right, Math.max(shieldLeft + shieldWidth, 2 + font.getStringWidth(getArmorEnergyText())));
+            }
         } else {
             left = 0;
-            width = text ? Math.max(17, 18 + getArmorTextWidth()) : 17;
+            right = text ? Math.max(17, 18 + getArmorTextWidth()) : 17;
             height = 122;
         }
         return new HudBounds(
                 getPosition(ARMOR_X, screenWidth) + (int) Math.round(left * scale),
                 getPosition(ARMOR_Y, screenHeight),
-                (int) Math.round(width * scale),
+                (int) Math.round((right - left) * scale),
                 (int) Math.round(height * scale));
     }
 
-    /** The three text lines next to the upright bar, with the values showing now or the preview's. */
+    /** The widest of the three text lines. */
     private static int getArmorTextWidth() {
         FontRenderer font = Minecraft.getMinecraft().fontRenderer;
+        return Math.max(
+                font.getStringWidth(getArmorShieldText()),
+                Math.max(font.getStringWidth(getArmorEntropyText()), font.getStringWidth(getArmorEnergyText())));
+    }
+
+    // The armor HUD's text, with the values showing now or the preview's
+    private static String getArmorShieldText() {
         boolean showing = ARMOR_HUD.isCurrentlyShowing();
         float points = showing ? hudHandler.shieldPoints : SAMPLE_SHIELD_POINTS;
         float maxPoints = showing ? hudHandler.maxShieldPoints : SAMPLE_MAX_SHIELD_POINTS;
-        float entropy = showing ? hudHandler.shieldEntropy : SAMPLE_ENTROPY;
-        long energy = showing ? hudHandler.rfTotal : SAMPLE_RF;
-        return Math.max(
-                font.getStringWidth(Math.round(points) + "/" + (int) maxPoints),
-                Math.max(
-                        font.getStringWidth("EN: " + (int) entropy + "%"),
-                        font.getStringWidth("RF: " + NumberFormatUtil.formatNumber(energy))));
+        return HudHandler.getShieldText(points, maxPoints);
+    }
+
+    private static String getArmorEntropyText() {
+        return HudHandler.getEntropyText(ARMOR_HUD.isCurrentlyShowing() ? hudHandler.shieldEntropy : SAMPLE_ENTROPY);
+    }
+
+    private static String getArmorEnergyText() {
+        return HudHandler.getEnergyText(ARMOR_HUD.isCurrentlyShowing() ? hudHandler.rfTotal : SAMPLE_RF);
     }
 
     private static void drawInfoBoxPreview(int screenWidth, int screenHeight) {

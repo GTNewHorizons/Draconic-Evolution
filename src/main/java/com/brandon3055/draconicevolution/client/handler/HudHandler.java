@@ -243,9 +243,9 @@ public final class HudHandler {
             GL11.glTranslated(x, y, 0);
             if (rotated) GL11.glRotated(90, 0, 0, -1);
             GL11.glTranslated(-x, -y, 0);
-            String shield = Math.round(shieldPoints) + "/" + (int) maxShieldPoints;
-            String entropy = "EN: " + (int) shieldEntropy + "%";
-            String energy = "RF: " + formatNumber(rfTotal);
+            String shield = getShieldText(shieldPoints, maxShieldPoints);
+            String entropy = getEntropyText(shieldEntropy);
+            String energy = getEnergyText(rfTotal);
             float fade = Math.min(armorStatsFadeOut, 1F);
             if (!rotated) {
                 fontRenderer
@@ -275,6 +275,19 @@ public final class HudHandler {
         GL11.glDisable(GL11.GL_BLEND);
         GL11.glDisable(GL11.GL_ALPHA_TEST);
         GL11.glPopMatrix();
+    }
+
+    // The armor HUD's text lines
+    static String getShieldText(float points, float maxPoints) {
+        return Math.round(points) + "/" + (int) maxPoints;
+    }
+
+    static String getEntropyText(float entropy) {
+        return "EN: " + (int) entropy + "%";
+    }
+
+    static String getEnergyText(long energy) {
+        return "RF: " + formatNumber(energy);
     }
 }
 
