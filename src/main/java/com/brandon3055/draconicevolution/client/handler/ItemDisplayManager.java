@@ -55,15 +55,17 @@ public final class ItemDisplayManager {
                 RenderHelper.enableGUIStandardItemLighting();
 
                 GL11.glPushMatrix();
-                final int y = event.resolution.getScaledHeight();
-                GL11.glTranslatef(7.0f, y * 0.25f, 0);
-                renderItem.renderItemAndEffectIntoGUI(fontRenderer, textureManager, itemStack, 0, 0);
-                GL11.glPopMatrix();
-
-                RenderHelper.disableStandardItemLighting();
-                GL11.glDisable(GL12.GL_RESCALE_NORMAL);
-                GL11.glDisable(GL11.GL_BLEND);
-                if (ClientProxy.dashboardLoaded) DashboardHud.endRender();
+                try {
+                    final int y = event.resolution.getScaledHeight();
+                    GL11.glTranslatef(7.0f, y * 0.25f, 0);
+                    renderItem.renderItemAndEffectIntoGUI(fontRenderer, textureManager, itemStack, 0, 0);
+                } finally {
+                    GL11.glPopMatrix();
+                    RenderHelper.disableStandardItemLighting();
+                    GL11.glDisable(GL12.GL_RESCALE_NORMAL);
+                    GL11.glDisable(GL11.GL_BLEND);
+                    if (ClientProxy.dashboardLoaded) DashboardHud.endRender();
+                }
             }
         }
     }

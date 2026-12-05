@@ -64,18 +64,21 @@ public final class HudHandler {
             int y = (int) (((float) ConfigHandler.hudSettings[1] / 1000F) * (float) height);
 
             GL11.glPushMatrix();
-            GuiHelper.drawHoveringText(
-                    hudList,
-                    x,
-                    y,
-                    fontRenderer,
-                    toolTipFadeOut > 1 ? 1 : toolTipFadeOut,
-                    ConfigHandler.hudSettings[4] / 100D,
-                    width,
-                    height);
-            GL11.glDisable(GL11.GL_LIGHTING);
-            GL11.glPopMatrix();
-            if (ClientProxy.dashboardLoaded) DashboardHud.endRender();
+            try {
+                GuiHelper.drawHoveringText(
+                        hudList,
+                        x,
+                        y,
+                        fontRenderer,
+                        toolTipFadeOut > 1 ? 1 : toolTipFadeOut,
+                        ConfigHandler.hudSettings[4] / 100D,
+                        width,
+                        height);
+            } finally {
+                GL11.glDisable(GL11.GL_LIGHTING);
+                GL11.glPopMatrix();
+                if (ClientProxy.dashboardLoaded) DashboardHud.endRender();
+            }
         }
 
         if (ConfigHandler.hudSettings[11] == 1 && showShieldHud
@@ -83,8 +86,11 @@ public final class HudHandler {
             int x = (int) (((float) ConfigHandler.hudSettings[2] / 1000F) * (float) width);
             int y = (int) (((float) ConfigHandler.hudSettings[3] / 1000F) * (float) height);
 
-            drawArmorHUD(x, y, ConfigHandler.hudSettings[8] == 1, ConfigHandler.hudSettings[5] / 100D);
-            if (ClientProxy.dashboardLoaded) DashboardHud.endRender();
+            try {
+                drawArmorHUD(x, y, ConfigHandler.hudSettings[8] == 1, ConfigHandler.hudSettings[5] / 100D);
+            } finally {
+                if (ClientProxy.dashboardLoaded) DashboardHud.endRender();
+            }
         }
     }
 
