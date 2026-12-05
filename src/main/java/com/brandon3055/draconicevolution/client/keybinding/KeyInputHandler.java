@@ -23,6 +23,7 @@ import com.brandon3055.draconicevolution.common.lib.References;
 import com.brandon3055.draconicevolution.common.network.ButtonPacket;
 import com.brandon3055.draconicevolution.common.network.MagnetTogglePacket;
 import com.brandon3055.draconicevolution.common.network.MagnetToggleSelfPickupPacket;
+import com.brandon3055.draconicevolution.common.network.NightVisionTogglePacket;
 import com.brandon3055.draconicevolution.common.network.PlacedItemPacket;
 import com.brandon3055.draconicevolution.common.network.TeleporterPacket;
 import com.brandon3055.draconicevolution.common.utils.IConfigurableItem;
@@ -31,6 +32,7 @@ import com.brandon3055.draconicevolution.common.utils.ItemNBTHelper;
 import com.brandon3055.draconicevolution.integration.ModHelper;
 
 import cpw.mods.fml.client.registry.ClientRegistry;
+import cpw.mods.fml.common.Loader;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.InputEvent;
 import cpw.mods.fml.relauncher.Side;
@@ -42,19 +44,22 @@ import cpw.mods.fml.relauncher.SideOnly;
 @SideOnly(Side.CLIENT)
 public final class KeyInputHandler {
 
+    public static boolean inNH = Loader.isModLoaded("dreamcraft");
     private final KeyBinding placeItem;
     private final KeyBinding toolConfig;
     private final KeyBinding toolProfileChange;
     private final KeyBinding toggleFlight;
     private final KeyBinding toggleMagnet;
     private final KeyBinding toggleMagnetSelfPickup;
+    private final KeyBinding toggleNightVision;
 
     public KeyInputHandler() {
-        placeItem = new KeyBinding("key.placeItem", Keyboard.KEY_V, References.MODNAME);
+        placeItem = new KeyBinding("key.placeItem", inNH ? Keyboard.KEY_NONE : Keyboard.KEY_V, References.MODNAME);
         toolConfig = new KeyBinding("key.toolConfig", Keyboard.KEY_NONE, References.MODNAME);
         toolProfileChange = new KeyBinding("key.toolProfileChange", Keyboard.KEY_NONE, References.MODNAME);
         toggleFlight = new KeyBinding("key.toggleFlight", Keyboard.KEY_NONE, References.MODNAME);
         toggleMagnet = new KeyBinding("key.toggleMagnet", Keyboard.KEY_NONE, References.MODNAME);
+        toggleNightVision = new KeyBinding("key.toggleNightVision", Keyboard.KEY_NONE, References.MODNAME);
         if (ModHelper.isHodgepodgeLoaded) {
             toggleMagnetSelfPickup = new KeyBinding(
                     "key.toggleMagnetSelfPickup",
@@ -68,6 +73,7 @@ public final class KeyInputHandler {
         ClientRegistry.registerKeyBinding(toolProfileChange);
         ClientRegistry.registerKeyBinding(toggleFlight);
         ClientRegistry.registerKeyBinding(toggleMagnet);
+        ClientRegistry.registerKeyBinding(toggleNightVision);
         if (toggleMagnetSelfPickup != null) {
             ClientRegistry.registerKeyBinding(toggleMagnetSelfPickup);
         }
@@ -90,6 +96,8 @@ public final class KeyInputHandler {
             handleToggleMagnetKey(player);
         } else if (this.toggleMagnetSelfPickup != null && this.toggleMagnetSelfPickup.isPressed()) {
             handleToggleMagnetSelfPickup(player);
+        } else if (this.toggleNightVision.isPressed()) {
+            handleToggleNightVision(player);
         }
     }
 
@@ -110,6 +118,8 @@ public final class KeyInputHandler {
             handleToggleMagnetKey(player);
         } else if (this.toggleMagnetSelfPickup != null && this.toggleMagnetSelfPickup.isPressed()) {
             handleToggleMagnetSelfPickup(player);
+        } else if (this.toggleNightVision.isPressed()) {
+            handleToggleNightVision(player);
         }
 
         if (player != null) {
@@ -186,6 +196,15 @@ public final class KeyInputHandler {
 
         if (magnetOptional.isPresent()) {
             DraconicEvolution.network.sendToServer(new MagnetToggleSelfPickupPacket());
+        }
+    }
+
+    private void handleToggleNightVision(EntityClientPlayerMP player) {
+        // 0 for helmet
+        Optional<ItemStack> nightVisionOptional = InventoryUtils.getDEArmorInPlayerInventory(player, 0);
+
+        if (nightVisionOptional.isPresent()) {
+            DraconicEvolution.network.sendToServer(new NightVisionTogglePacket());
         }
     }
 
