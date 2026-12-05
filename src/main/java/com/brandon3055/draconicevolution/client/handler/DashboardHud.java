@@ -47,6 +47,12 @@ public final class DashboardHud {
     private static final int ITEM_SIZE = 16;
     private static final int MAGNET_X = 7;
     private static final String OWN_SETTINGS = "dashboard.element.draconicevolution.own_settings";
+    private static final int SAMPLE_SHIELD_CHARGE = 70;
+    private static final float SAMPLE_SHIELD_POINTS = 700f;
+    private static final float SAMPLE_MAX_SHIELD_POINTS = 1000f;
+    private static final float SAMPLE_ENTROPY = 20f;
+    private static final int SAMPLE_RF_CHARGE = 60;
+    private static final long SAMPLE_RF = 1_000_000L;
 
     private static final HudElement INFO_BOX = new HudElement(
             "draconicevolution:info_box",
@@ -110,7 +116,7 @@ public final class DashboardHud {
 
     /** The lines showing now, or Draconic's own sample from its HUD settings screen. */
     private static List<String> getInfoLines() {
-        if (hudHandler.hudList != null && !hudHandler.hudList.isEmpty() && hudHandler.toolTipFadeOut > 0) {
+        if (INFO_BOX.isCurrentlyShowing() && hudHandler.hudList != null && !hudHandler.hudList.isEmpty()) {
             return hudHandler.hudList;
         }
         return Arrays.asList(
@@ -174,11 +180,11 @@ public final class DashboardHud {
     /** The three text lines next to the upright bar, with the values showing now or the preview's. */
     private static int getArmorTextWidth() {
         FontRenderer font = Minecraft.getMinecraft().fontRenderer;
-        boolean showing = hudHandler.maxShieldPoints > 0 || hudHandler.rfTotal > 0;
-        float points = showing ? hudHandler.shieldPoints : 700;
-        float maxPoints = showing ? hudHandler.maxShieldPoints : 1000;
-        float entropy = showing ? hudHandler.shieldEntropy : 20;
-        long energy = showing ? hudHandler.rfTotal : 1_000_000L;
+        boolean showing = ARMOR_HUD.isCurrentlyShowing();
+        float points = showing ? hudHandler.shieldPoints : SAMPLE_SHIELD_POINTS;
+        float maxPoints = showing ? hudHandler.maxShieldPoints : SAMPLE_MAX_SHIELD_POINTS;
+        float entropy = showing ? hudHandler.shieldEntropy : SAMPLE_ENTROPY;
+        long energy = showing ? hudHandler.rfTotal : SAMPLE_RF;
         return Math.max(
                 font.getStringWidth(Math.round(points) + "/" + (int) maxPoints),
                 Math.max(
@@ -209,12 +215,12 @@ public final class DashboardHud {
         int energyCharge = handler.rfCharge;
         long energy = handler.rfTotal;
         handler.armorStatsFadeOut = 1f;
-        handler.shieldPercentCharge = 70;
-        handler.shieldPoints = 700f;
-        handler.maxShieldPoints = 1000f;
-        handler.shieldEntropy = 20f;
-        handler.rfCharge = 60;
-        handler.rfTotal = 1_000_000L;
+        handler.shieldPercentCharge = SAMPLE_SHIELD_CHARGE;
+        handler.shieldPoints = SAMPLE_SHIELD_POINTS;
+        handler.maxShieldPoints = SAMPLE_MAX_SHIELD_POINTS;
+        handler.shieldEntropy = SAMPLE_ENTROPY;
+        handler.rfCharge = SAMPLE_RF_CHARGE;
+        handler.rfTotal = SAMPLE_RF;
         try {
             handler.drawArmorHUD(
                     getPosition(ARMOR_X, screenWidth),
