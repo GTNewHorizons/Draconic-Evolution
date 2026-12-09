@@ -16,6 +16,7 @@ import net.minecraftforge.client.event.RenderGameOverlayEvent;
 
 import org.lwjgl.opengl.GL11;
 
+import com.brandon3055.draconicevolution.client.ClientProxy;
 import com.brandon3055.draconicevolution.client.gui.GuiHudConfig;
 import com.brandon3055.draconicevolution.client.utils.GuiHelper;
 import com.brandon3055.draconicevolution.common.handler.ConfigHandler;
@@ -31,17 +32,17 @@ import cpw.mods.fml.common.gameevent.TickEvent;
  */
 public final class HudHandler {
 
-    private List<String> hudList = null;
+    List<String> hudList = null;
     private List<String> ltHudList = null;
-    private float toolTipFadeOut = 0F;
-    private float armorStatsFadeOut = 0F;
+    float toolTipFadeOut = 0F;
+    float armorStatsFadeOut = 0F;
     private boolean showShieldHud = false;
-    private int shieldPercentCharge = 0;
-    private float shieldPoints = 0F;
-    private float maxShieldPoints = 0F;
-    private float shieldEntropy = 0F;
-    private int rfCharge = 0;
-    private long rfTotal = 0;
+    int shieldPercentCharge = 0;
+    float shieldPoints = 0F;
+    float maxShieldPoints = 0F;
+    float shieldEntropy = 0F;
+    int rfCharge = 0;
+    long rfTotal = 0;
 
     @SubscribeEvent
     public void drawHUD(RenderGameOverlayEvent.Post event) {
@@ -55,30 +56,43 @@ public final class HudHandler {
         final int width = resolution.getScaledWidth();
         final int height = resolution.getScaledHeight();
         FontRenderer fontRenderer = mc.fontRenderer;
+        boolean dashboard = ClientProxy.dashboardLoaded && !(mc.currentScreen instanceof GuiHudConfig);
 
-        if (ConfigHandler.hudSettings[10] == 1 && hudList != null && toolTipFadeOut > 0) {
+        if (ConfigHandler.hudSettings[10] == 1 && hudList != null
+                && !hudList.isEmpty()
+                && toolTipFadeOut > 0
+                && (!dashboard || DashboardHud.beginInfoBox(resolution))) {
             int x = (int) (((float) ConfigHandler.hudSettings[0] / 1000F) * (float) width);
             int y = (int) (((float) ConfigHandler.hudSettings[1] / 1000F) * (float) height);
 
             GL11.glPushMatrix();
-            GuiHelper.drawHoveringText(
-                    hudList,
-                    x,
-                    y,
-                    fontRenderer,
-                    toolTipFadeOut > 1 ? 1 : toolTipFadeOut,
-                    ConfigHandler.hudSettings[4] / 100D,
-                    width,
-                    height);
-            GL11.glDisable(GL11.GL_LIGHTING);
-            GL11.glPopMatrix();
+            try {
+                GuiHelper.drawHoveringText(
+                        hudList,
+                        x,
+                        y,
+                        fontRenderer,
+                        toolTipFadeOut > 1 ? 1 : toolTipFadeOut,
+                        ConfigHandler.hudSettings[4] / 100D,
+                        width,
+                        height);
+            } finally {
+                GL11.glDisable(GL11.GL_LIGHTING);
+                GL11.glPopMatrix();
+                if (dashboard) DashboardHud.endRender();
+            }
         }
 
-        if (ConfigHandler.hudSettings[11] == 1 && showShieldHud) {
+        if (ConfigHandler.hudSettings[11] == 1 && showShieldHud
+                && (!dashboard || DashboardHud.beginArmorHud(resolution))) {
             int x = (int) (((float) ConfigHandler.hudSettings[2] / 1000F) * (float) width);
             int y = (int) (((float) ConfigHandler.hudSettings[3] / 1000F) * (float) height);
 
-            drawArmorHUD(x, y, ConfigHandler.hudSettings[8] == 1, ConfigHandler.hudSettings[5] / 100D);
+            try {
+                drawArmorHUD(x, y, ConfigHandler.hudSettings[8] == 1, ConfigHandler.hudSettings[5] / 100D);
+            } finally {
+                if (dashboard) DashboardHud.endRender();
+            }
         }
     }
 
@@ -170,7 +184,7 @@ public final class HudHandler {
         return summary.maxProtectionPoints > 0F || summary.maxTotalEnergyStorage > 0;
     }
 
-    private void drawArmorHUD(int x, int y, boolean rotated, double scale) {
+    void drawArmorHUD(int x, int y, boolean rotated, double scale) {
         GL11.glPushMatrix();
         GL11.glEnable(GL11.GL_ALPHA_TEST);
         GL11.glEnable(GL11.GL_BLEND);
@@ -230,9 +244,9 @@ public final class HudHandler {
             GL11.glTranslated(x, y, 0);
             if (rotated) GL11.glRotated(90, 0, 0, -1);
             GL11.glTranslated(-x, -y, 0);
-            String shield = Math.round(shieldPoints) + "/" + (int) maxShieldPoints;
-            String entropy = "EN: " + (int) shieldEntropy + "%";
-            String energy = "RF: " + formatNumber(rfTotal);
+            String shield = getShieldText(shieldPoints, maxShieldPoints);
+            String entropy = getEntropyText(shieldEntropy);
+            String energy = getEnergyText(rfTotal);
             float fade = Math.min(armorStatsFadeOut, 1F);
             if (!rotated) {
                 fontRenderer
@@ -262,6 +276,19 @@ public final class HudHandler {
         GL11.glDisable(GL11.GL_BLEND);
         GL11.glDisable(GL11.GL_ALPHA_TEST);
         GL11.glPopMatrix();
+    }
+
+    // The armor HUD's text lines
+    static String getShieldText(float points, float maxPoints) {
+        return Math.round(points) + "/" + (int) maxPoints;
+    }
+
+    static String getEntropyText(float entropy) {
+        return "EN: " + (int) entropy + "%";
+    }
+
+    static String getEnergyText(long energy) {
+        return "RF: " + formatNumber(energy);
     }
 }
 
