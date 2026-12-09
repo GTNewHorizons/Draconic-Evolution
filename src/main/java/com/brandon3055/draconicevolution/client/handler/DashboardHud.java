@@ -149,11 +149,11 @@ public final class DashboardHud {
         if (textY + textHeight + 6 > scaledHeight) {
             textY = scaledHeight - textHeight - 6;
         }
-        return new HudBounds(
-                (int) Math.round((textX - 4) * scale),
-                (int) Math.round((textY - 4) * scale),
-                (int) Math.round((textWidth + 8) * scale),
-                (int) Math.round((textHeight + 8) * scale));
+        return enclose(
+                (textX - 4) * scale,
+                (textY - 4) * scale,
+                (textX + textWidth + 4) * scale,
+                (textY + textHeight + 4) * scale);
     }
 
     /** Upright: the bar with its icon below and its text on the right. Sideways: the icon on the left, text below. */
@@ -181,11 +181,16 @@ public final class DashboardHud {
             right = text ? Math.max(17, 18 + getArmorTextWidth()) : 17;
             height = 122;
         }
-        return new HudBounds(
-                getPosition(ARMOR_X, screenWidth) + (int) Math.round(left * scale),
-                getPosition(ARMOR_Y, screenHeight),
-                (int) Math.round((right - left) * scale),
-                (int) Math.round(height * scale));
+        int x = getPosition(ARMOR_X, screenWidth);
+        int y = getPosition(ARMOR_Y, screenHeight);
+        return enclose(x + left * scale, y, x + right * scale, y + height * scale);
+    }
+
+    /** Rounded outward. */
+    private static HudBounds enclose(double left, double top, double right, double bottom) {
+        int x = (int) Math.floor(left);
+        int y = (int) Math.floor(top);
+        return new HudBounds(x, y, (int) Math.ceil(right) - x, (int) Math.ceil(bottom) - y);
     }
 
     /** The widest of the three text lines. */
