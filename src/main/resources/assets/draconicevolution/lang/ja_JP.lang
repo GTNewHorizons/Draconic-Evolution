@@ -1,0 +1,722 @@
+//Tile Information ----------------------------------------------------------------------------------------------------------------------------------------
+tile.draconicevolution:xRayBlock.name=歪みの炎
+tile.draconicevolution:sunDial.name=日時計
+tile.draconicevolution:weatherController.name=天候制御機
+tile.draconicevolution:draconiumOre.name=ドラコニウム鉱石
+tile.draconicevolution:grinder.name=モブ粉砕機
+tile.draconicevolution:potentiometer.name=電位差計
+tile.draconicevolution:rainSensor.name=雨天検知器
+tile.draconicevolution:particleGenerator.name=粒子生成機
+tile.draconicevolution:playerDetector.name=プレイヤー検出器
+tile.draconicevolution:playerDetectorAdvanced.name=発展型プレイヤー検出器
+tile.draconicevolution:energyInfuser.name=エネルギー注入機
+tile.draconicevolution:earth.name=地球
+tile.draconicevolution:customSpawner.name=安定化モブスポナー
+tile.draconicevolution:longRangeDislocator.name=長距離ディスロケーター
+tile.draconicevolution:longRangeDislocator1.name=管理者用ディスロケーター
+tile.draconicevolution:longRangeDislocator0.name=長距離ディスロケーター
+tile.draconicevolution:generator.name=発電機
+tile.draconicevolution:energyStorageCore.name=エネルギーコア
+tile.draconicevolution:invisibleMultiblock.name=エネルギーコア
+tile.draconicevolution:energyPylon.name=エネルギーパイロン
+tile.draconicevolution:draconium.name=ドラコニウムブロック
+tile.draconicevolution:draconium0.name=ドラコニウムブロック
+tile.draconicevolution:draconium1.name=復活の石
+tile.draconicevolution:draconium2.name=チャージ済みドラコニウムブロック
+tile.draconicevolution:cKeyStone.name=クリエイティブキーストーン
+tile.draconicevolution:dissEnchanter.name=エンチャント解除機
+tile.draconicevolution:teleporterStand.name=ディスロケーターペデスタル
+tile.draconicevolution:draconiumChest.name=ドラコニウムチェスト
+tile.draconicevolution:draconicBlock.name=覚醒ドラコニウムブロック
+tile.draconicevolution:infusedObsidian.name=ドラコニウム注入黒曜石
+tile.draconicevolution:dislocatorReceptacle.name=ディスロケーターリセプタクル
+tile.draconicevolution:portal.name=ポータル
+tile.draconicevolution:flowGate.name=ゲート
+tile.draconicevolution:flowGateFlux.name=フラックスゲート
+tile.draconicevolution:flowGateFluid.name=液体ゲート
+tile.draconicevolution:reactorCore.name=ドラコニックリアクターコア
+tile.draconicevolution:reactorStabilizer.name=リアクター安定化装置
+tile.draconicevolution:reactorEnergyInjector.name=リアクターエネルギーインジェクター
+tile.draconicevolution:chaosCrystal.name=カオスクリスタル
+tile.draconicevolution:upgradeModifier.name=アップグレード調整器
+tile.draconicevolution:chaosShardAtmos.name=カオスの破片
+tile.draconicevolution:placedItem.name=配置されたアイテム
+tile.draconicevolution:safetyFlame.name=安全な炎
+
+tile.draconicevolution:energyCrystal.name=エネルギー継電/入出力クリスタル
+tile.draconicevolution:energyCrystal0.name=エネルギー継電クリスタル
+tile.draconicevolution:energyCrystal1.name=発展型エネルギー継電クリスタル
+tile.draconicevolution:energyCrystal2.name=エネルギー入出力クリスタル
+tile.draconicevolution:energyCrystal3.name=発展型エネルギー入出力クリスタル
+tile.draconicevolution:energyCrystal4.name=無線エネルギークリスタル
+tile.draconicevolution:energyCrystal5.name=発展型無線エネルギークリスタル
+tile.draconicevolution:dislocatorInhibitor.name=転位正規化フィールドプロジェクター
+
+
+//Item Information ----------------------------------------------------------------------------------------------------------------------------------------
+item.draconicevolution:awakenedCore.name=覚醒コア
+item.draconicevolution:draconiumIngot.name=ドラコニウムインゴット
+item.draconicevolution:draconiumDust.name=ドラコニウムの粉
+item.draconicevolution:draconiumBlend.name=ドラコニウムブレンド (非推奨)
+item.draconicevolution:dragonHeart.name=ドラゴンハート
+item.draconicevolution:wyvernCore.name=ワイバーンコア
+item.draconicevolution:sunFocus.name=ソーラーフォーカス
+item.draconicevolution:tclogo.name=TCLogo
+item.draconicevolution:draconicCore.name=ドラコニックコア
+item.draconicevolution:teleporterMKI.name=ディスロケーター
+item.draconicevolution:teleporterMKII.name=発展型ディスロケーター
+
+info.teleporterInfGUI.txt=スニーク+右クリックでGUIを開く
+info.teleporterInfScroll.txt=スニーク+スクロールで目的地を切り替え
+
+item.draconicevolution:wyvernPickaxe.name=ワイバーンのツルハシ
+item.draconicevolution:wyvernShovel.name=ワイバーンのシャベル
+item.draconicevolution:wyvernSword.name=ワイバーンの剣
+item.draconicevolution:wyvernBow.name=ワイバーンの弓
+item.draconicevolution:wyvernHelm.name=ワイバーンのヘルメット
+item.draconicevolution:wyvernChest.name=ワイバーンのチェストプレート
+item.draconicevolution:wyvernLeggs.name=ワイバーンのレギンス
+item.draconicevolution:wyvernBoots.name=ワイバーンのブーツ
+item.draconicevolution:draconicPickaxe.name=ドラコニックのツルハシ
+item.draconicevolution:draconicAxe.name=ドラコニックの斧
+item.draconicevolution:draconicShovel.name=ドラコニックのシャベル
+item.draconicevolution:draconicHoe.name=ドラコニックのクワ
+item.draconicevolution:draconicSword.name=ドラコニックの剣
+item.draconicevolution:draconicBow.name=ドラコニックの弓
+item.draconicevolution:draconicHelm.name=ドラコニックのヘルメット
+item.draconicevolution:draconicChest.name=ドラコニックのチェストプレート
+item.draconicevolution:draconicLeggs.name=ドラコニックのレギンス
+item.draconicevolution:draconicBoots.name=ドラコニックのブーツ
+item.draconicevolution:draconicDistructionStaff.name=ドラコニックの力の杖
+item.draconicevolution:mobSoul.name=モブの魂
+item.draconicevolution:enderArrow.name=エンダーアロー
+item.draconicevolution:safetyMatch.name=安全マッチ
+item.draconicevolution:safetyMatchBox.name=安全マッチ箱
+item.draconicevolution:key.name=鍵
+item.draconicevolution:draconiumEnergyCore.name=エネルギー制御装置
+item.draconicevolution:draconiumEnergyCore0.name=ワイバーンエネルギー制御装置
+item.draconicevolution:draconiumEnergyCore1.name=ドラコニックエネルギー制御装置
+item.draconicevolution:draconiumFluxCapacitor.name=蓄電器
+item.draconicevolution:draconiumFluxCapacitor0.name=ワイバーン蓄電器
+item.draconicevolution:draconiumFluxCapacitor1.name=ドラコニック蓄電器
+item.draconicevolution:draconicIngot.name=覚醒ドラコニウムインゴット
+item.draconicevolution:creativeStructureSpawner.name=構造物スポナー
+item.draconicevolution:creativeStructureSpawnerComet.name=彗星をスポーン
+item.draconicevolution:creativeStructureSpawnerEnderIsland.name=エンダー島をスポーン
+item.draconicevolution:infoTablet.name=Draconic Evolution 情報タブレット
+item.draconicevolution:wrench.name=クリスタルバインダー
+item.draconicevolution:dezilsMarshmallow.name=デジルのマシュマロ
+item.draconicevolution:reactorCraftingPart.name=リアクター安定化装置
+item.draconicevolution:reactorCraftingPart.frame.name=リアクター安定化装置外枠
+item.draconicevolution:reactorCraftingPart.rotorInner.name=リアクター安定化装置内ローター
+item.draconicevolution:reactorCraftingPart.rotorOuter.name=リアクター安定化装置外ローター
+item.draconicevolution:reactorCraftingPart.rotorAssembly.name=リアクター安定化装置ローター組立部品
+item.draconicevolution:reactorCraftingPart.stabilizerRing.name=リアクター安定化装置フォーカスリング
+item.draconicevolution:chaoticCore.name=カオティックコア
+item.draconicevolution:chaosShard.name=カオスの破片
+item.draconicevolution:chaosFragment.name=カオスフラグメント
+item.draconicevolution:chaosFragment0.name=極小カオスフラグメント
+item.draconicevolution:chaosFragment1.name=小型カオスフラグメント
+item.draconicevolution:chaosFragment2.name=大型カオスフラグメント
+item.draconicevolution:nugget.name=ドラコニウム塊
+item.draconicevolution:nugget.draconium.name=ドラコニウム塊
+item.draconicevolution:nugget.awakened.name=覚醒ドラコニウム塊
+item.draconicevolution:magnet.name=アイテムディスロケーター
+item.draconicevolution:magnet.wyvern.name=アイテムディスロケーター
+item.draconicevolution:magnet.draconic.name=覚醒アイテムディスロケーター
+item.draconicevolution:adminSpawnEgg.name=スポーンエッグ
+
+//Item Groups ----------------------------------------------------------------------------------------------------------------------------------------
+itemGroup.toolsAndWeapons=Draconic Evolution ツール & 武器
+itemGroup.blocksAndItems=Draconic Evolution ブロック & アイテム
+
+//Chat Messages ----------------------------------------------------------------------------------------------------------------------------------------
+msg.size0.txt=ツールモード: 単一ブロック
+msg.size1.txt=ツールモード: 3x3
+msg.size2.txt=ツールモード: 5x5
+msg.size3.txt=ツールモード: 7x7
+msg.size4.txt=ツールモード: 9x9
+msg.oblittrue.txt=§a焼却モード: §4アクティブ
+msg.oblitfalse.txt=§a焼却モード: §2非アクティブ
+msg.bowmoderapidfire.txt=§3射撃モード: §6連射
+msg.bowmodesharpshooter.txt=§3射撃モード: §6精密射撃
+msg.bowmodeexplosive.txt=§3射撃モード: §6爆発
+msg.bowmodedevistation.txt=§3射撃モード: §6壊滅!!! (クリエイティブ限定)
+msg.bowoutofgunpowder.txt=§4爆発モードを使用するには火薬が4個必要です
+msg.teleporterUnSet.txt=§cテレポートする前に、まず目的地を設定する必要があります (スニーク+右クリック)
+msg.teleporterBound.txt=§a接続先:
+msg.teleporterLowHealth.txt= §c体力が低すぎます！
+msg.teleporterSentMob.txt=エンティティを転送しました:
+msg.teleporterEntityDimensional.txt=§cモブを別ディメンションへ転送することはできません！
+msg.teleporterAlreadySet.txt=§cエラー: このチャームは1つの場所にのみ接続できます
+msg.teleporterOutOfFuel.txt=§c燃料切れ!!!
+msg.teleporterOutOfPearls.txt=§cエンダーパール切れ!!!
+msg.teleporterPlayerT1.txt=それにはより強力なディスロケーターが必要です
+msg.teleporterPlayerConsent.txt=プレイヤーはスニークして承認する必要があります
+msg.spawnerInfo1.txt=モブの種類
+msg.spawnerInfo2.txt=プレイヤー必須
+msg.spawnerInfo3.txt=スポーン条件を無視
+msg.spawnerInfo4.txt=スポナーティア
+msg.spawnerInfo5.txt=§3Shift長押しでアップグレード情報を表示
+msg.spawnerInfo6.txt=プレイヤー必須を解除: §3ネザースター
+msg.spawnerInfo7.txt=スポーン条件を無視: §3エンチャントされた金のリンゴ
+msg.spawnerInfo8.txt=ティア 2: §3ワイバーンコア
+msg.spawnerInfo9.txt=ティア 3:§3 覚醒コア
+msg.dislocatorUnsafe.txt=目的地が危険です。もう一度お試しください
+msg.dislocatorNoGround.txt=エラー: ワールドが見つかりません
+msg.range.txt=範囲:
+msg.energyStorageCoreUTA.txt=起動できません (構成が無効です)
+msg.SpawnDragonToFarFrom00.txt=[エラー] 座標 0,0 から離れすぎています
+msg.SpawnDragonMustBeInTheEnd.txt=この儀式はジ・エンドで行う必要があります！
+msg.wrongKey.txt=この鍵はこの錠前に合いません
+msg.cKeyStoneType0.txt=永続起動 (鍵を消費)
+msg.cKeyStoneType1.txt=ボタン起動
+msg.cKeyStoneType2.txt=トグル起動
+msg.cKeyStoneType3.txt=ボタン起動 (鍵を消費)
+msg.draconiumChestEditmode.txt=色編集モード =
+msg.draconiumChestRed.txt=赤 =
+msg.draconiumChestGreen.txt=緑 =
+msg.draconiumChestBlue.txt=青 =
+msg.draconiumChestEditL1.txt=赤・緑・青の染料で右クリックして色を調整します
+msg.draconiumChestEditL2.txt=チェストの上半分をクリックすると値が増加します
+msg.draconiumChestEditL3.txt=下半分をクリックすると値が減少します
+msg.draconiumChestEditL4.txt=紙で右クリックすると色を他のチェストにコピーできます
+msg.draconiumChestEdit2.txt=紙を1枚だけ使用してください
+msg.de.dragonDeath.txt=§5ドラゴンの爆発的な死により、心臓が一時的に覚醒した
+msg.de.baseSafeAOW.txt=§9(§a範囲セーフモードが有効です§9) §cタイルエンティティが検出されたため、操作がキャンセルされました
+msg.de.guardianAttackBlocked.txt=攻撃はガーディアンのクリスタルに防がれた！
+msg.de.shieldDepleted.txt=警告: 致命的ダメージ!!!
+msg.de.shockWaveForEnergyBoltsOnly.txt=衝撃波は竜炎の矢でのみ使用可能です
+msg.de.explosiveNotForEnergyBolts.txt=爆発は竜炎の矢では使用できません
+msg.de.insufficientPowerToFire.txt=発射するためのエネルギーが不足しています
+msg.de.outOfArrows.txt=矢切れ!!!
+
+//Energy Net
+msg.de.wrenchMode.bind.txt=機能: 接続
+msg.de.wrenchMode.unBind.txt=機能: 接続解除
+msg.de.wrenchMode.unBindAll.txt=機能: 全接続解除
+msg.de.wrenchMode.modeSwitch.txt=機能: モード切替
+msg.de.rightClickUnbind.txt=空中を右クリックで選択解除
+msg.de.boundTo.txt=接続先
+msg.de.posSaved.txt=位置を保存しました
+msg.de.invalidTile.txt=無効なターゲットです
+msg.de.outOfRange.txt=ターゲットが範囲外です
+msg.de.maxConnections.txt=接続制限に達しました
+msg.de.linked.txt=デバイスをリンクしました
+msg.de.unLinked.txt=デバイスのリンクを解除しました
+msg.de.wrongSide.txt=ターゲットデバイスのそちらの面には接続できません
+
+//Reactor
+msg.de.reactorRSMode.0.txt=コンパレーターモード: 温度
+msg.de.reactorRSMode.1.txt=コンパレーターモード: 温度 [反転]
+msg.de.reactorRSMode.2.txt=コンパレーターモード: 抑止フィールド
+msg.de.reactorRSMode.3.txt=コンパレーターモード: 抑止フィールド [反転]
+msg.de.reactorRSMode.4.txt=コンパレーターモード: エネルギー飽和
+msg.de.reactorRSMode.5.txt=コンパレーターモード: エネルギー飽和 [反転]
+msg.de.reactorRSMode.6.txt=コンパレーターモード: 燃料変換
+msg.de.reactorRSMode.7.txt=コンパレーターモード: 燃料変換 [反転]
+
+//Tool Tips/other localizations ----------------------------------------------------------------------------------------------------------------------------------------
+info.teleporterInfUnset1.txt=未接続
+info.teleporterInfUnset2.txt=スニーク+右クリックで現在の場所を接続します
+info.teleporterInfUnset3.txt=X、Y、Z 座標、
+info.teleporterInfUnset4.txt=あなたが向いている方向、
+info.teleporterInfUnset5.txt=そして現在いるディメンションを記録します
+info.teleporterInfDest.txt=目的地
+info.teleporterInfFuel.txt=燃料:
+info.teleporterInfSet1.txt=接続先
+info.teleporterInfSet2.txt=回使用可能
+info.de.rightClickToTeleport.txt=右クリックでテレポート
+
+info.draconicAxe1.txt=木こり!!!!!!
+info.draconicAxe2.txt=木を丸ごと伐採するか、
+info.draconicAxe3.txt=あらゆる木材を5x5x5の範囲で一括破壊します。
+info.draconicAxe4.txt=Shift長押しで単一ブロックを破壊。
+
+info.draconicCore.txt=Draconic Evolution の中核となるクラフト素材
+info.draconicCore1.txt=モブスポナーの安定化にも使用できます
+
+info.mobSoul1.txt=安定化モブスポナーに使用してモブの種類を設定します
+info.mobSoul2.txt=またはスニーク+右クリックでモブをスポーンします
+info.mobSoul3.txt=(1回使い切り)
+
+info.arrowInfo.txt=痛烈な一撃
+info.arrowInfo0.txt=通常の弓には重すぎる
+
+info.de.obliterationMode.txt=焼却モード
+info.de.obliterationModetrue.txt=アクティブ
+info.de.obliterationModefalse.txt=非アクティブ
+info.de.miningMode.txt=採掘モード
+info.de.changeMiningMode.txt=スニーク+右クリックで採掘モードを変更
+info.de.toggleOblit.txt=右クリックで焼却モードを切り替え
+info.de.oblitInfo.txt=焼却モードは低価値ブロックを破棄します
+info.de.attackDamage.txt=攻撃ダメージ
+info.de.bonusHealthDamage.txt=モブ体力
+info.de.press.txt=キー:
+info.de.toOpenConfigGUI.txt=を押して設定GUIを開く
+info.de.shiftToPause.txt=Shift長押しでスライドを一時停止
+info.de.power.txt=電力
+
+info.de.sword.txt=敵の強さが、この刃をさらに強くする！
+
+info.de.safetyMatch.txt=家を燃やすことのない安全な火を灯そう！
+
+info.draconiumChestInfo1.txt=素手でスニーク+右クリックして
+info.draconiumChestInfo2.txt=色設定を開く
+
+info.de.capacitorMode.txt=モード
+info.de.capacitorMode0.txt=非アクティブ
+info.de.capacitorMode1.txt=ホットバーに充電
+info.de.capacitorMode2.txt=防具 & 手持ちアイテムに充電
+info.de.capacitorMode3.txt=防具 & ホットバーに充電
+info.de.changwMode.txt=スニーク+右クリックでモードを変更
+
+info.de.toolInventoryOblit.txt=ゴミフィルター & エンチャント
+info.de.toolInventoryEnch.txt=エンチャント
+
+info.de.hudDisplayConfigTxt1.txt=#### HUD表示 ####
+info.de.hudDisplayConfigTxt2.txt=クリック&ドラッグで移動
+info.de.hudDisplayConfigTxt3.txt=#################
+info.de.hudDisplayConfigInfo1.txt=HUDをクリック&ドラッグして
+info.de.hudDisplayConfigInfo2.txt=位置を変更
+
+
+info.de.manual.introTxt.txt=必要な知識のすべてが、ここに一冊で。
+info.de.manual.indexButton.txt=目次
+info.de.manual.indexButtonTip.txt=目次ページへ移動
+info.de.manual.contributors.txt=Draconic Evolution 貢献者一覧
+info.de.manual.name.txt=名前
+info.de.manual.contribution.txt=貢献内容
+info.de.manual.clickToGoToSite.txt=(名前をクリックしてウェブサイトを開く)
+info.de.manual.contributorsButton.txt=貢献者
+info.de.manual.contributorsButtonInfo.txt=Draconic Evolution に貢献してくださった方々の一覧
+info.de.shiftRightClickToActivate.txt=スニーク+右クリックで起動
+info.de.blockRange.txt=ブロック範囲
+info.de.status.txt=状態
+info.de.statusActive.txt=アクティブ
+info.de.statusInactive.txt=非アクティブ
+info.de.selfPickup.txt=自分のドロップ品を回収
+info.de.selfPickupAlways.txt=常に回収
+info.de.selfPickupDelay.txt=遅延回収
+info.de.selfPickupNever.txt=回収しない
+
+info.de.manual.nav1.txt=操作のヒント
+info.de.manual.nav2.txt=Backspaceキーで前のページに戻ります。
+info.de.manual.nav3.txt=Shift長押しで高速スクロールします。
+
+info.de.dislocatorInhibitor.txt=アイテム吸引ブロッカー
+
+//Energy Net
+info.de.modeIn.txt=モード: 入力
+info.de.modeOut.txt=モード: 出力
+info.de.5xTransfer.txt= (転送速度5倍)
+info.de.connections.txt=リンク
+info.de.wirelessConnections.txt=無線リンク
+
+
+info.infusedObsidian.txt=このブロックはウィザー耐性を持っています
+
+enchantment.draconicevolution.reaperEnchant=死神
+
+nei.recipe.reactor.category=リアクター
+
+//Achievements ----------------------------------------------------------------------------------------------------------------------------------------
+draconicevolution.achievementPage.name=Draconic Evolution
+
+achievement.draconicevolution.dust=壮大な始まりの一歩！
+achievement.draconicevolution.dust.desc=ドラコニウムの粉を集める
+achievement.draconicevolution.ingot=ダイヤモンドを超えろ！
+achievement.draconicevolution.ingot.desc=ドラコニウムの粉を精錬してドラコニウムインゴットにする
+achievement.draconicevolution.core=すべてはここから始まる
+achievement.draconicevolution.core.desc=ドラコニックコアをクラフトする
+achievement.draconicevolution.core2=まだまだ足りない！
+achievement.draconicevolution.core2.desc=ドラコニックコアをワイバーンコアにアップグレードする
+
+achievement.draconicevolution.dislocator=エンダーマン顔負け
+achievement.draconicevolution.dislocator.desc=ディスロケーターを作成する
+achievement.draconicevolution.chest=収納はいくらあっても足りない！
+achievement.draconicevolution.chest.desc=ドラコニウムチェストをクラフトする
+achievement.draconicevolution.particles=おおっ、キラキラだ！
+achievement.draconicevolution.particles.desc=粒子生成機を作成する
+achievement.draconicevolution.weather=母なる自然など不要
+achievement.draconicevolution.weather.desc=天候制御機をクラフトする
+achievement.draconicevolution.dissenchanter=欲しいものだけ！
+achievement.draconicevolution.dissenchanter.desc=エンチャント解除機を作成する
+achievement.draconicevolution.ecore=どこまでも、果てしなく
+achievement.draconicevolution.ecore.desc=エネルギーコアを建設する
+achievement.draconicevolution.wpick=ダイヤとは別次元
+achievement.draconicevolution.wpick.desc=ワイバーンのツルハシにアップグレードする
+achievement.draconicevolution.wshovel=プロの掘り師！
+achievement.draconicevolution.wshovel.desc=ワイバーンのシャベルをクラフトする
+achievement.draconicevolution.wsword=より強力な武装
+achievement.draconicevolution.wsword.desc=ワイバーンの剣をクラフトする
+achievement.draconicevolution.wbow=スナイパー準備完了！
+achievement.draconicevolution.wbow.desc=ワイバーンの弓をクラフトする
+achievement.draconicevolution.whelm=自由な呼吸！
+achievement.draconicevolution.whelm.desc=ワイバーンのヘルメットをクラフトする
+achievement.draconicevolution.wchest=高い防御力
+achievement.draconicevolution.wchest.desc=ワイバーンのチェストプレートをクラフトする
+achievement.draconicevolution.wleggs=風のように駆ける
+achievement.draconicevolution.wleggs.desc=ワイバーンのレギンスをクラフトする
+achievement.draconicevolution.wboots=落下耐性
+achievement.draconicevolution.wboots.desc=ワイバーンのブーツをクラフトする
+achievement.draconicevolution.resurrection=期待に胸を膨らませて！
+achievement.draconicevolution.resurrection.desc=復活の石をクラフトする
+achievement.draconicevolution.dislocator2=エンダーの支配者！
+achievement.draconicevolution.dislocator2.desc=発展型ディスロケーターをクラフトする
+achievement.draconicevolution.flux=1.21ジゴワット！
+achievement.draconicevolution.flux.desc=ワイバーン蓄電器をクラフトする
+
+achievement.draconicevolution.heart=ドラゴンの心臓！
+achievement.draconicevolution.heart.desc=ドラゴンを倒し、その心臓を手に入れる
+achievement.draconicevolution.awakenedblock=すべては儀式の中に！
+achievement.draconicevolution.awakenedblock.desc=覚醒ドラコニウムを作成する
+achievement.draconicevolution.core3=対価と力
+achievement.draconicevolution.core3.desc=ワイバーンコアを覚醒コアにアップグレードする
+
+achievement.draconicevolution.dhelm=水中を滑るように！
+achievement.draconicevolution.dhelm.desc=ドラコニックのヘルメットにアップグレードする
+achievement.draconicevolution.dChest=鷲のように舞え！
+achievement.draconicevolution.dChest.desc=ドラコニックのチェストプレートをクラフトする
+achievement.draconicevolution.dleggs=蝶のように舞い！
+achievement.draconicevolution.dleggs.desc=ドラコニックのレギンスをクラフトする
+achievement.draconicevolution.dboots=もっと高く、さらに高く！
+achievement.draconicevolution.dboots.desc=ドラコニックのブーツにアップグレードする
+
+achievement.draconicevolution.dpick=威厳ある採掘！
+achievement.draconicevolution.dpick.desc=ドラコニックのツルハシをクラフトする
+achievement.draconicevolution.dshovel=山をも動かす
+achievement.draconicevolution.dshovel.desc=ワイバーンのシャベルをアップグレードする
+achievement.draconicevolution.daxe=木々にとっての偉大な一撃！
+achievement.draconicevolution.daxe.desc=ドラコニックの斧をクラフトする
+achievement.draconicevolution.dsword=蜂のように刺す！
+achievement.draconicevolution.dsword.desc=ドラコニックの剣にアップグレードする
+achievement.draconicevolution.dbow=今こそ真の力の出番！
+achievement.draconicevolution.dbow.desc=ドラコニックの弓をクラフトする
+achievement.draconicevolution.flux2=宇宙最強のパワー！…ただし狭い住まい付き。
+achievement.draconicevolution.flux2.desc=ドラコニック蓄電器をクラフトする
+achievement.draconicevolution.dhoe=ギアを一段上げろ！ -バンッ-
+achievement.draconicevolution.dhoe.desc=ドラコニックのクワをクラフトする
+
+achievement.draconicevolution.dstaff=すべての力をひとつに！
+achievement.draconicevolution.dstaff.desc=ドラコニックの力の杖を作成する
+
+achievement.draconicevolution.soul=死神!!!!
+achievement.draconicevolution.soul.desc=無防備なモブの魂を手に入れる
+achievement.draconicevolution.sundial=時の番人
+achievement.draconicevolution.sundial.desc=日時計をクラフトし、昼と夜を自在に操る
+achievement.draconicevolution.manual=知識の極み！
+achievement.draconicevolution.manual.desc=情報タブレットをクラフトする
+
+//InfoHelper ----------------------------------------------------------------------------------------------------------------------------------------
+info.de.tier.txt=ティア
+info.de.charge.txt=チャージ
+info.de.hold.txt=長押し:
+info.de.shift.txt=Shift
+info.de.forDetails.txt=で詳細を表示
+info.de.ctrl.txt=CTRL
+info.de.forUpgrades.txt=でステータスを表示
+info.de.useUpgradeModifier.txt=アップグレード調整器でこれらのステータスを強化できます！
+
+//Lore ----------------------------------------------------------------------------------------------------------------------------------------
+item.draconicevolution:wyvernPickaxe.lore=2ありふれたツルハシはあまりにも非力だ\nドラコニウムによって、採掘範囲と速度が大きく向上する
+item.draconicevolution:wyvernShovel.lore=21ブロックずつ掘る？ドラコニウムならそんな必要はない！\nより速く、より広く――これはまだ始まりにすぎない！
+item.draconicevolution:wyvernSword.lore=2ドラコニウムが剣の潜在能力を解き放ち始める\n剣の攻撃範囲と威力が向上する
+item.draconicevolution:wyvernBow.lore=2ありふれた弓にドラコニウムを注入することで\nより速く、より強力に射撃できるようになる
+
+item.draconicevolution:wyvernHelm.lore=2ダイヤモンドよりも強固\nこれまで以上に激しい衝撃に耐えられる
+item.draconicevolution:wyvernChest.lore=2防具にドラコニウムを注入することで\nその耐久力と耐性を飛躍的に高める
+item.draconicevolution:wyvernLeggs.lore=2ダイヤモンドのレギンスにドラコニウムを注入したことで\nさらなる力と速さを感じる
+item.draconicevolution:wyvernBoots.lore=2ブーツの改良法を会得した\nドラコニウムがより高い敏捷性をもたらしたようだ
+
+item.draconicevolution:draconicPickaxe.lore=2入念な工夫と研究の結果\nさらに広大な範囲を採掘できるようになった
+item.draconicevolution:draconicAxe.lore=2幾度もの試行錯誤の末\n一振りで木を丸ごと伐採できるようになった
+item.draconicevolution:draconicShovel.lore=2さらなる効率を求めて\nより広大な範囲を掘り進められるようになった
+item.draconicevolution:draconicHoe.lore=2ドラコニウムは農業さえも革新する\nワンクリックで広範囲を耕し、種を植えることができる
+item.draconicevolution:draconicSword.lore=2ワイバーンでも十分強力だったが、ドラコニックの武器は\nさらに強大な威力でより多くの敵を薙ぎ払う
+item.draconicevolution:draconicBow.lore=2遠距離武器の頂点。超高速の連射と爆発の矢、\nこれ以上何を望むというのか？
+
+item.draconicevolution:draconicHelm.lore=3もはや闇を恐れることはない\n何が潜んでいようとも、\nいつでもすべてを見通すことができる
+item.draconicevolution:draconicChest.lore=2ドラゴンの心臓の力により\nさらなる強さと大空を翔ける力を手に入れた
+item.draconicevolution:draconicLeggs.lore=2さらに強固になった防具\nドラゴンの魂が身を守り、移動をさらに加速させる
+item.draconicevolution:draconicBoots.lore=2これまでより強く、速く、優れたブーツ\nドラゴンの心臓がより高い跳躍力を授ける
+
+item.draconicevolution:draconicDistructionStaff.lore=2長く険しい道のりの果てに掴んだ真の力！\n採掘、戦闘、そして死――すべてをこなす究極の道具！
+
+//Entity ----------------------------------------------------------------------------------------------------------------------------------------
+entity.DraconicEvolution.EnderDragon.name=エンダードラゴン
+entity.DraconicEvolution.ChaosGuardian.name=カオスガーディアン
+
+
+//KeyBinding ----------------------------------------------------------------------------------------------------------------------------------------
+key.placeItem=アイテムを置く
+key.toolConfig=道具・防具設定GUI
+key.toolProfileChange=道具設定プロファイル切替
+key.toggleFlight=飛行切り替え
+key.toggleMagnet=アイテムディスロケーター切り替え
+key.toggleMagnetSelfPickup=自分のドロップ品回収を切り替え
+key.toggleNightVision=暗視切り替え
+
+//Damage ----------------------------------------------------------------------------------------------------------------------------------------
+death.attack.chaos=%1$sはカオスガーディアンによって引き裂かれた
+death.attack.damage.de.fusionExplode=%1$sは高エネルギー融合爆発によって気化させられた
+death.attack.chaosBurst=%1$sは暗黒エネルギーによって破壊された
+
+death.attack.de.GuardianFireball=%1$sはカオスガーディアンの火球で焼き尽くされた
+death.attack.de.GuardianEnergyBall=%1$sはカオスガーディアンに虫けらのように消し飛ばされた
+death.attack.de.GuardianChaosBall=%1$sはカオスガーディアンの暗黒エネルギーによって抹消された
+
+death.attack.chaosImplosion=%1$sはエネルギーの渦に飲み込まれ、虚無へと押し潰された
+death.attack.chrystalMoved=%1$sはいたずらをしたため Draconic Evolution に罰せられた！
+
+death.attack.administrative.kill=%1$sは逃れ得ぬ力によって打ち倒された
+
+//Buttons ----------------------------------------------------------------------------------------------------------------------------------------
+button.de.chestAutoFeed0.txt=オフ.自動精錬を無効化
+button.de.chestAutoFeed1.txt=補充.現在のスタックを満タンに保つ
+button.de.chestAutoFeed2.txt=固定.現在精錬中のアイテムのみをインベントリから引き出す
+button.de.chestAutoFeed3.txt=全て.精錬可能な全てのアイテムをインベントリから引き出す
+button.de.chestLockOutput.txt=出力ロック.最後の5スロットへのアイテム搬入を防ぐ
+button.de.previous.txt=<==
+button.de.next.txt===>
+button.de.backToIndex.txt=目次に戻る
+button.de.back.txt=戻る
+button.de.goToIndex.txt=目次ページ
+button.de.addNew.txt=新規追加
+button.de.rename.txt=名前変更
+button.de.commit.txt=確定
+button.de.setHere.txt=ここに設定
+button.de.remove.txt=削除
+button.de.addFuel.txt=燃料追加
+button.de.cancel.txt=キャンセル
+button.de.UP.txt=上へ
+button.de.DOWN.txt=下へ
+button.de.toggleHidden.txt=表示/非表示切替
+
+//Item Config Buttons
+button.de.ArmorNVActive.name=暗視
+button.de.ArmorNVLock.name=暗視を固定
+button.de.ArmorFlightLock.name=飛行を固定
+button.de.ArmorInertiaCancellation.name=慣性キャンセル
+button.de.ArmorSpeedMult.name=移動速度倍率
+button.de.ArmorJumpMult.name=ジャンプ高さ倍率
+button.de.ArmorHillStep.name=ステップアシスト
+button.de.ArmorSprintOnly.name=歩行時は抑制
+button.de.ArmorFlightSpeedMult.name=飛行速度倍率
+button.de.ToolDigMultiplier.name=採掘速度
+button.de.ToolDigAOE.name=範囲
+button.de.ToolDigDepth.name=採掘深度
+button.de.WeaponAttackAOE.name=攻撃範囲
+button.de.ToolVoidJunk.name=ゴミ焼却
+button.de.AxeTreeMode.name=木こりモード
+button.de.BaseSafeAOE.name=範囲セーフモード
+button.de.VerticalAcceleration.name=垂直加速度
+button.de.EffectiveOnSprint.name=ダッシュ時のみ有効
+button.de.GogglesOfRevealing.name=魔導感覚
+button.de.ApiaristArmor.name=養蜂家の防護
+button.de.NaturalistArmor.name=博物学者の視界
+button.de.HazmatElectrical.name=電気危険防護
+button.de.HazmatBiological.name=生物危険防護
+button.de.HazmatFrost.name=凍結危険防護
+button.de.HazmatGas.name=ガス危険防護
+button.de.HazmatHeat.name=高熱危険防護
+button.de.HazmatRadiological.name=放射線危険防護
+button.de.BowArrowSpeedModifier.name=矢の速度倍率
+button.de.BowAutoFire.name=自動発射
+button.de.BowArrowDamage.name=基礎ダメージ
+button.de.BowExplosionPower.name=爆発力
+button.de.BowShockWavePower.name=衝撃波の威力
+button.de.BowEnergyBolt.name=竜炎の矢
+button.de.BowZoomModifier.name=ズーム倍率
+button.de.Enabled.name=有効
+button.de.MagnetSneak.name=スニーク中は無効
+
+button.de.reactorCharge.txt=リアクターをチャージ
+button.de.reactorStart.txt=アクティブ化
+button.de.reactorStop.txt=シャットダウン開始
+button.de.stats.txt=ステータス
+button.de.statsShow.txt=表示
+button.de.statsHide.txt=非表示
+button.de.scaleUp.txt=拡大 +
+button.de.scaleDown.txt=縮小 -
+button.de.fadeMode0.txt=フェードアウト: オフ
+button.de.fadeMode1.txt=フェードアウト: 25%
+button.de.fadeMode2.txt=フェードアウト: 50%
+button.de.fadeMode3.txt=フェードアウト: 75%
+button.de.fadeMode4.txt=フェードアウト: 完全
+button.de.rotate.txt=回転
+button.de.numeric.txt=数値表示:
+
+//Gui ----------------------------------------------------------------------------------------------------------------------------------------
+gui.de.numbers=%s
+
+gui.de.charges=チャージ回数
+gui.de.rain.on=雨を降らせる
+gui.de.rain.off=雨を止める
+gui.de.rain.storm=雷雨にする
+
+gui.de.weatherController.main.title=天候制御機
+gui.de.playerDetector.main.title=発展型プレイヤー検出器
+gui.de.grinder.main.title=モブ粉砕機
+gui.de.energyInfuser.main.title=エネルギー注入機
+gui.de.generator.main.title=発電機
+gui.de.dissEnchanter.main.title=エンチャント解除機
+gui.de.draconiumChest.main.title=ドラコニウムチェスト
+gui.de.upgradeModifier.main.title=アップグレード調整器
+gui.de.dislocatorInhibitor.main.title=転位正規化フィールドプロジェクター
+
+gui.de.playerDetector.whiteList=ホワイトリスト
+gui.de.playerDetector.blackList=ブラックリスト
+gui.de.playerDetector.camouflage=カモフラージュ
+gui.de.playerDetector.invertOutput=出力反転
+gui.de.playerDetector.back=戻る
+gui.de.playerDetector.pressEnter=Enterキーで保存
+gui.de.playerDetector.range=範囲
+gui.de.playerDetector.outputInvert=出力反転: %s
+
+gui.de.dissEnchanter.itemDamage1=アイテム
+gui.de.dissEnchanter.itemDamage2=ダメージ: %s
+gui.de.dissEnchanter.cost=コスト: %s
+
+gui.de.flowGate.name=流量制御
+gui.de.flowGatePartialSignal.name=実際の流量は、ブロックに供給されるレッドストーン信号の強度に応じて、指定された2つの値の間で変化します。
+gui.de.flowGateCurrentFlow.name=流量
+gui.de.flowGateRSLow.name=レッドストーン信号:低
+gui.de.flowGateRSHigh.name=レッドストーン信号:高
+gui.de.flowGateOverridden.txt=コンピュータ制御によるオーバーライド有効
+gui.de.increment.name=増加量
+gui.de.decrement.name=減少量
+gui.de.ctrlAndShift.name=CtrlやShiftキーを押しながら操作すると増減幅を変更できます。
+gui.de.pressOrScroll.name=クリックまたはスクロール
+gui.de.tempLoad.name=温度負荷係数
+gui.de.mass.name=コア質量
+gui.de.genRate.name=発電率
+gui.de.fieldInputRate.name=フィールド入力レート
+gui.de.fuelConversion.name=燃料反応レート
+
+gui.de.particleGenerator.random.name=ランダム:
+gui.de.particleGenerator.red.name=赤:
+gui.de.particleGenerator.green.name=緑:
+gui.de.particleGenerator.blue.name=青:
+gui.de.particleGenerator.motionX.name=移動 X:
+gui.de.particleGenerator.motionY.name=移動 Y:
+gui.de.particleGenerator.motionZ.name=移動 Z:
+gui.de.particleGenerator.scale.name=大きさ:
+gui.de.particleGenerator.life.name=寿命 (T):
+gui.de.particleGenerator.spawnX.name=生成 X:
+gui.de.particleGenerator.spawnY.name=生成 Y:
+gui.de.particleGenerator.spawnZ.name=生成 Z:
+gui.de.particleGenerator.delay.name=遅延:
+gui.de.particleGenerator.fade.name=フェード:
+gui.de.particleGenerator.gravity.name=重力:
+gui.de.particleGenerator.pitch.name=ピッチ:
+gui.de.particleGenerator.yaw.name=ヨー:
+gui.de.particleGenerator.rotation.name=回転:
+gui.de.particleGenerator.length.name=長さ:
+
+gui.de.particleGenerator.main.title=粒子生成機
+gui.de.particleGenerator.beam.title=ビーム生成機
+gui.de.particleGenerator.info.title=情報
+
+gui.de.particleGenerator.hold.name=長押し:
+gui.de.particleGenerator.info.name=i
+gui.de.particleGenerator.back.name=戻る
+gui.de.particleGenerator.page.name=ページ: %d
+gui.de.particleGenerator.blockCollision.name=ブロック衝突: %s
+gui.de.particleGenerator.particleSelected.name=選択粒子: %d
+gui.de.particleGenerator.enabled.name=有効: %s
+gui.de.particleGenerator.renderCore.name=コア描画: %s
+gui.de.particleGenerator.saveSettings.name=設定値をメモ
+
+gui.de.particleGenerator.info.1=  粒子生成機は、オリジナルのパーティクルエフェクトを作成できる装飾用デバイスです。\n  使い方はとても簡単で、画面上の各項目（パラメータ）を調整するだけで、生成される粒子の見た目や挙動を変更できます。\n  このブロックは開発中であり、今後のバージョンで新しい機能や粒子が追加される可能性があります。\n  以下はインターフェース上のすべての項目とその機能の一覧です。
+gui.de.particleGenerator.info.2=  まず注目すべき点として、ほとんどの項目にはランダム修正値があり、0から指定した最大値（または最小値）までの乱数がその項目に加算されます。\n  - 最初の3項目（赤・緑・青）は粒子の色を制御します。一般的なRGBカラー形式です。注意：各色の最大値は255を超えることはできないため、色設定値がランダム修正値の上限を制限します（例：色を255、ランダム値を20に設定しても結果は常に255になります）。
+gui.de.particleGenerator.info.3=  - 次の3項目（移動 X・Y・Z）は粒子の移動方向と速度を制御します。\n  - 「寿命」は粒子が消滅するまでの時間（ティック単位）を設定します。\n  - 「大きさ」は粒子のサイズを設定します。\n  - 次の3項目（生成 X・Y・Z）は粒子の生成位置（粒子生成機からの相対位置）を設定します。
+gui.de.particleGenerator.info.4=  - 「遅延」は各粒子を生成する間隔（ティック単位）を設定します（例：1=20個/秒、20=1個/秒、100=1個/5秒）。\n  - 「フェード」は粒子が消えるまでのフェードアウト時間（ティック単位）を設定します。注意：この時間は粒子の寿命に加算されます。\n  - 「重力」は粒子が重力から受ける影響の強さを設定します。\n  - 「ブロック衝突」は粒子がブロックに衝突するかどうかを切り替えます。\n  - 「選択粒子」は利用可能な粒子の種類を切り替えます。
+gui.de.particleGenerator.info.5.title=レッドストーン制御\n\n
+gui.de.particleGenerator.info.5=  デフォルトでは、生成機を動作させるにはレッドストーン信号が必要です。\n  ただし、素手で生成機をスニーク+右クリックすると反転モードに切り替わります。\n  現在のレッドストーンモードは、ブロックの四隅にある8つのキューブで示されます。
+gui.de.particleGenerator.info.6.title=コンピュータ制御\n\n
+gui.de.particleGenerator.info.6=  粒子生成機はコンピュータから制御することができます。\n  比較的シンプルなAPIが公開されています：\n\n  setGeneratorProperty(property, value)\n  getGeneratorState()\n  resetGeneratorState()
+gui.de.particleGenerator.info.7=  getGeneratorStateで生成機の状態をまとめて取得でき、setGeneratorPropertyでプロパティを1つずつ変更できます。プロパティ名は文字列で、おおむね英語GUIのボタン表記に対応しています。
+
+gui.de.insert.txt=搬入
+gui.de.extract.txt=搬出
+gui.de.fuel.txt=燃料
+gui.de.coreMass.txt=コア質量
+gui.de.reactionTemp.txt=コア温度
+gui.de.fieldStrength.txt=抑止フィールド強度
+gui.de.energySaturation.txt=エネルギー飽和
+gui.de.fuelConversion.txt=燃料反応レベル
+gui.de.status.txt=状態
+gui.de.status0.txt=オフライン
+gui.de.status1.txt=チャージ中
+gui.de.status1_5.txt=チャージ完了
+gui.de.status2.txt=オンライン
+gui.de.status3.txt=停止中
+gui.de.status4.txt=無効なセットアップ
+gui.de.internalStorage.txt=内部ストレージ
+gui.de.itemStorage.txt=アイテムストレージ
+gui.de.reacTempLoadFactor.txt=リアクターの温度によって抑止フィールドにどれだけの負荷がかかっているかを示します。リアクター温度が8,000を超えると指数関数的に増加します。
+gui.de.reacCoreMass.txt=リアクター内の物質の総質量を立方メートル（ドラコニウム＋カオス）で示した値です。この値は燃料を追加または取り出したときにのみ変化します。
+gui.de.reacGenRate.txt=リアクターで現在発電されている電力（RF/t）です。
+gui.de.reacInputRate.txt=現在のフィールド強度を維持するために必要な入力の正確なRF/tです。フィールド強度が増加すると、これは指数関数的に増加します。
+gui.de.reacConversionRate.txt=リアクターが現在燃料を消費している速度です。リアクターの飽和度が増加すると、これは減少します。
+gui.de.noCoresInInventory0.txt=インベントリにドラコニックコアがありません
+gui.de.noCoresInInventory1.txt=インベントリにワイバーンコアがありません
+gui.de.noCoresInInventory2.txt=インベントリに覚醒コアがありません
+gui.de.noCoresInInventory3.txt=インベントリにカオティックコアがありません
+gui.de.addCore.txt=コア追加
+gui.de.removeCore.txt=コア除去
+gui.de.cores.txt=コア
+gui.de.cap.txt=上限
+gui.de.installed.txt=搭載済
+gui.de.free.txt=空き
+gui.de.max.txt=最大
+gui.de.on.txt=オン
+gui.de.off.txt=オフ
+gui.de.basePoints.txt=基本ポイント
+gui.de.maxPoints.txt=最大ポイント
+gui.de.pointCost.txt=消費ポイント
+gui.de.value.txt=値
+gui.de.points.txt=ポイント
+gui.de.point.txt=ポイント
+gui.de.itemInventory.txt=アイテムインベントリ
+gui.de.configureGuiElements.txt=HUD要素を設定
+gui.de.hudDisplaySettings.txt=HUD表示設定
+gui.de.shieldDisplaySettings.txt=シールド表示設定
+gui.de.clickAndDragPurpleBoxes.txt=紫色の枠をクリック&ドラッグして表示位置を移動します
+gui.de.profile.txt=プロファイル
+gui.de.maxDamage.txt=最大ダメージ
+gui.de.rfPerShot.txt=RF/射撃
+
+gui.de.RFCapacity.txt=RF容量
+gui.de.DigSpeed.txt=採掘速度
+gui.de.DigAOE.txt=採掘範囲
+gui.de.DigDepth.txt=採掘深度
+gui.de.AttackDamage.txt=攻撃ダメージ
+gui.de.AttackAOE.txt=攻撃範囲
+gui.de.ArrowDamage.txt=基礎ダメージ
+gui.de.DrawSpeed.txt=引き絞り速度
+gui.de.ArrowSpeed.txt=矢の速度
+gui.de.ShieldCapacity.txt=シールド容量
+gui.de.ShieldRecovery.txt=シールド回復
+gui.de.MoveSpeed.txt=移動速度
+gui.de.JumpBoost.txt=ジャンプブースト
+
+gui.de.dislocatorInhibitor.range.txt=範囲:
+gui.de.dislocatorInhibitor.tooltip.range.increase.txt=範囲を拡大
+gui.de.dislocatorInhibitor.tooltip.range.decrease.txt=範囲を縮小
+gui.de.dislocatorInhibitor.tooltip.activity.always.txt=常にアクティブ
+gui.de.dislocatorInhibitor.tooltip.activity.with.txt=レッドストーン信号ありでアクティブ
+gui.de.dislocatorInhibitor.tooltip.activity.without.txt=レッドストーン信号なしでアクティブ
+gui.de.dislocatorInhibitor.tooltip.activity.never.txt=常に非アクティブ
+gui.de.dislocatorInhibitor.tooltip.activity.cycle.txt=クリックして動作制御を切り替え
+gui.de.dislocatorInhibitor.tooltip.whitelist.txt=フィルター内のアイテムはアイテムディスロケーターに回収されなくなります
+gui.de.dislocatorInhibitor.tooltip.blacklist.txt=フィルター内のアイテムのみアイテムディスロケーターに回収されます
+
+//Potions ----------------------------------------------------------------------------------------------------------------------------------------
+potion.de.effect.txt=効果
+potion.de.flight.txt=飛行
+potion.de.highStep.txt=ステップアシスト
+potion.de.swiftness.txt=移動速度上昇
+potion.de.fireImmune.txt=火炎耐性
+potion.de.jumpBoost.txt=跳躍力上昇
