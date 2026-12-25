@@ -42,6 +42,9 @@ import com.brandon3055.draconicevolution.common.utils.ItemNBTHelper;
  */
 public abstract class MiningTool extends ToolBase implements IUpgradableItem {
 
+    /** The player area mining right now. Only used on the server thread. */
+    private static EntityPlayer areaMiner;
+
     public MiningTool(ToolMaterial material) {
         super(0, material, null);
     }
@@ -188,33 +191,28 @@ public abstract class MiningTool extends ToolBase implements IUpgradableItem {
             }
         }
 
-        for (int xPos = x - xMin; xPos <= x + xMax; xPos++) {
-            for (int yPos = y + yOffset - yMin; yPos <= y + yOffset + yMax; yPos++) {
-                for (int zPos = z - zMin; zPos <= z + zMax; zPos++) {
-                    player.worldObj.getChunkFromBlockCoords(xPos, zPos).sendUpdates = false;
-                    breakExtraBlock(
-                            stack,
-                            player.worldObj,
-                            xPos,
-                            yPos,
-                            zPos,
-                            breakRadius * ((breakDepth / 2) + 1),
-                            player,
-                            refStrength,
-                            Math.abs(x - xPos) <= 1 && Math.abs(y - yPos) <= 1 && Math.abs(z - zPos) <= 1,
-                            blockMap);
+        if (!player.worldObj.isRemote) areaMiner = player;
+        try {
+            for (int xPos = x - xMin; xPos <= x + xMax; xPos++) {
+                for (int yPos = y + yOffset - yMin; yPos <= y + yOffset + yMax; yPos++) {
+                    for (int zPos = z - zMin; zPos <= z + zMax; zPos++) {
+                        breakExtraBlock(
+                                stack,
+                                player.worldObj,
+                                xPos,
+                                yPos,
+                                zPos,
+                                breakRadius * ((breakDepth / 2) + 1),
+                                player,
+                                refStrength,
+                                Math.abs(x - xPos) <= 1 && Math.abs(y - yPos) <= 1 && Math.abs(z - zPos) <= 1,
+                                blockMap);
+                    }
                 }
             }
+        } finally {
+            if (!player.worldObj.isRemote) areaMiner = null;
         }
-        for (int xPos = x - xMin; xPos <= x + xMax; xPos++) {
-            for (int yPos = y + yOffset - yMin; yPos <= y + yOffset + yMax; yPos++) {
-                for (int zPos = z - zMin; zPos <= z + zMax; zPos++) {
-                    player.worldObj.getChunkFromBlockCoords(x, z).sendUpdates = true;
-                    player.worldObj.getChunkFromBlockCoords(x, z).isModified = true;
-                }
-            }
-        }
-
         List<EntityItem> items = player.worldObj.getEntitiesWithinAABB(
                 EntityItem.class,
                 AxisAlignedBB.getBoundingBox(
@@ -226,7 +224,7 @@ public abstract class MiningTool extends ToolBase implements IUpgradableItem {
                         z + zMax + 1));
         for (EntityItem item : items) {
             if (!player.worldObj.isRemote) {
-                // Store new drops directly, ticking hundreds of item entities is slow.
+                // Drops that skipped storeDrops, such as spilled inventories.
                 if (!item.isDead && item.age == 0 && player.inventory.addItemStackToInventory(item.getEntityItem())) {
                     item.setDead();
                     continue;
@@ -241,11 +239,24 @@ public abstract class MiningTool extends ToolBase implements IUpgradableItem {
         return true;
     }
 
+    /**
+     * Stores area mining drops in the inventory without spawning an item entity for each of them. Whatever does not fit
+     * stays in the event and drops normally.
+     */
+    public static void storeDrops(BlockEvent.HarvestDropsEvent event) {
+        if (event.world.isRemote || areaMiner == null
+                || event.harvester != areaMiner
+                || event.dropChance < 1F
+                || !event.world.getGameRules().getGameRuleBooleanValue("doTileDrops"))
+            return;
+        event.drops.removeIf(areaMiner.inventory::addItemStackToInventory);
+    }
+
     protected void breakExtraBlock(ItemStack stack, World world, int x, int y, int z, int totalSize,
             EntityPlayer player, float refStrength, boolean breakSound, Map<Block, Integer> blockMap) {
-        if (world.isAirBlock(x, y, z)) return;
-
         Block block = world.getBlock(x, y, z);
+        if (block.isAir(world, x, y, z)) return;
+
         if (block.getMaterial() instanceof MaterialLiquid
                 || (block.getBlockHardness(world, x, y, x) == -1 && !player.capabilities.isCreativeMode))
             return;
@@ -298,17 +309,17 @@ public abstract class MiningTool extends ToolBase implements IUpgradableItem {
 
         if (!world.isRemote) {
 
-            // Same order as ItemInWorldManager.tryHarvestBlock. breakAOEBlocks moves the drops to the player.
+            // Same order as ItemInWorldManager.tryHarvestBlock.
             block.onBlockHarvested(world, x, y, z, meta, player);
             if (block.removedByPlayer(world, player, x, y, z, true)) {
                 block.onBlockDestroyedByPlayer(world, x, y, z, meta);
                 block.harvestBlock(world, player, x, y, z, meta);
                 player.addExhaustion(-0.025F);
                 if (exp > 0) player.addExperience(exp);
+            } else {
+                // The client already removed the block. Successful breaks are synced by the world.
+                ((EntityPlayerMP) player).playerNetServerHandler.sendPacket(new S23PacketBlockChange(x, y, z, world));
             }
-
-            EntityPlayerMP mpPlayer = (EntityPlayerMP) player;
-            mpPlayer.playerNetServerHandler.sendPacket(new S23PacketBlockChange(x, y, z, world));
 
         } else {
             if (breakSound) world.playAuxSFX(2001, x, y, z, Block.getIdFromBlock(block) + (meta << 12));
