@@ -54,7 +54,8 @@ public class InventoryTool implements IInventory {
 
     @Override
     public ItemStack getStackInSlot(int i) {
-        return inventoryStacks[i];
+        // The slots only exist while the tool is in place
+        return player.worldObj.isRemote || isInPlace() ? inventoryStacks[i] : null;
     }
 
     @Override
@@ -132,9 +133,15 @@ public class InventoryTool implements IInventory {
         return true;
     }
 
+    /** Whether the open tool is still in the slot it was opened from. */
+    public boolean isInPlace() {
+        return slot == -1 || player.inventory.getStackInSlot(slot) == inventoryItem;
+    }
+
     private ItemStack getItem() {
         if (slot != -1 && player.inventory.getStackInSlot(slot) != null
                 && inventoryItem != null
+                && (player.worldObj.isRemote || isInPlace())
                 && player.inventory.getStackInSlot(slot).getItem() == inventoryItem.getItem()) {
             return player.inventory.getStackInSlot(slot);
         } else {

@@ -44,6 +44,10 @@ public class PlayerDetectorStringPacket implements IMessage {
             if (detector == null) {
                 return null;
             }
+            if (message.index < 0 || message.index >= detector.names.length || message.name.length() > 40) {
+                return null;
+            }
+
             detector.names[message.index] = message.name;
             ctx.getServerHandler().playerEntity.worldObj
                     .markBlockForUpdate(detector.xCoord, detector.yCoord, detector.zCoord);

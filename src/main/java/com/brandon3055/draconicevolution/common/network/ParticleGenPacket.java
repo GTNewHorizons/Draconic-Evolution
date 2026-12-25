@@ -9,6 +9,7 @@ import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.ChatComponentText;
 
 import com.brandon3055.draconicevolution.common.tileentities.TileParticleGenerator;
+import com.brandon3055.draconicevolution.common.utils.PlayerUtils;
 
 import cpw.mods.fml.common.network.simpleimpl.IMessage;
 import cpw.mods.fml.common.network.simpleimpl.IMessageHandler;
@@ -55,6 +56,10 @@ public class ParticleGenPacket implements IMessage {
 
         @Override
         public IMessage onMessage(ParticleGenPacket message, MessageContext ctx) {
+            if (!PlayerUtils
+                    .canUseBlock(ctx.getServerHandler().playerEntity, message.tileX, message.tileY, message.tileZ)) {
+                return null;
+            }
             TileEntity tile = ctx.getServerHandler().playerEntity.worldObj
                     .getTileEntity(message.tileX, message.tileY, message.tileZ);
             if (!(tile instanceof TileParticleGenerator particleGenerator)) {
@@ -101,6 +106,7 @@ public class ParticleGenPacket implements IMessage {
                 case 120 -> particleGenerator.isBeamEnabled = message.value == 1;
                 case 121 -> particleGenerator.shouldRenderCore = message.value == 1;
             }
+            particleGenerator.limitSettings();
 
             EntityPlayerMP player = ctx.getServerHandler().playerEntity;
             if (message.id == 127) {

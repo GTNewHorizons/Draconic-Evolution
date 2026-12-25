@@ -1,10 +1,14 @@
 package com.brandon3055.draconicevolution.common.network;
 
 import net.minecraft.client.Minecraft;
+import net.minecraft.entity.player.EntityPlayerMP;
+import net.minecraft.network.Packet;
+import net.minecraft.world.WorldServer;
 
 import com.brandon3055.draconicevolution.common.container.ContainerDataSync;
 import com.brandon3055.draconicevolution.common.tileentities.TileObjectSync;
 import com.brandon3055.draconicevolution.common.utils.DataUtils;
+import com.brandon3055.draconicevolution.common.utils.PlayerUtils;
 
 import cpw.mods.fml.common.network.simpleimpl.IMessage;
 import cpw.mods.fml.common.network.simpleimpl.IMessageHandler;
@@ -94,23 +98,33 @@ public class TileObjectPacket implements IMessage {
                             .receiveObjectFromServer(message.index, message.object);
                 }
             } else {
+                EntityPlayerMP player = ctx.getServerHandler().playerEntity;
                 if (message.isContainerPacket) {
-                    ContainerDataSync container = ctx
-                            .getServerHandler().playerEntity.openContainer instanceof ContainerDataSync
-                                    ? (ContainerDataSync) ctx.getServerHandler().playerEntity.openContainer
-                                    : null;
-                    if (container == null) return null;
-                    container.receiveSyncData(message.index, (Integer) message.object);
-                } else {
-                    if (!(ctx.getServerHandler().playerEntity.worldObj
-                            .getTileEntity(message.x, message.y, message.z) instanceof TileObjectSync))
-                        return null;
-                    ((TileObjectSync) ctx.getServerHandler().playerEntity.worldObj
-                            .getTileEntity(message.x, message.y, message.z))
-                                    .receiveObjectFromClient(message.index, message.object);
-                }
+                    if (player.openContainer instanceof ContainerDataSync container
+                            && message.object instanceof Integer value) {
+                        container.receiveClientData(message.index, value);
+                    }
+                } else if (!PlayerUtils.canUseBlock(player, message.x, message.y, message.z)) {
+                    resendTile(player, message.x, message.y, message.z);
+                } else
+                    if (player.worldObj.getTileEntity(message.x, message.y, message.z) instanceof TileObjectSync tile) {
+                        tile.receiveObjectFromClient(message.index, message.object);
+                    }
             }
             return null;
+        }
+
+        /** The screen already shows the new value, so send the old one back. */
+        private static void resendTile(EntityPlayerMP player, int x, int y, int z) {
+            WorldServer world = player.getServerForPlayer();
+            if (!world.getPlayerManager().isPlayerWatchingChunk(player, x >> 4, z >> 4)
+                    || !world.blockExists(x, y, z)) {
+                return;
+            }
+            if (world.getTileEntity(x, y, z) instanceof TileObjectSync tile) {
+                Packet packet = tile.getDescriptionPacket();
+                if (packet != null) player.playerNetServerHandler.sendPacket(packet);
+            }
         }
     }
 }

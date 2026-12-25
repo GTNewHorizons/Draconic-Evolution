@@ -446,10 +446,11 @@ public class GUITeleporter extends GuiScreen {
             } else {
                 if (!textBeingEdited.getText().isEmpty()) {
                     getLocationSafely(selected + selectionOffset).setName(textBeingEdited.getText());
-                    Teleporter.TeleportLocation location = new Teleporter.TeleportLocation();
-                    location.setName(textBeingEdited.getText());
                     DraconicEvolution.network.sendToServer(
-                            new TeleporterPacket(location, TeleporterPacket.UPDATENAME, selected + selectionOffset));
+                            new TeleporterPacket(
+                                    textBeingEdited.getText(),
+                                    TeleporterPacket.UPDATENAME,
+                                    selected + selectionOffset));
                     ((GuiButton) buttonList.get(0)).displayString = StatCollector
                             .translateToLocal("button.de.rename.txt");
                     editingExisting = false;
@@ -469,7 +470,7 @@ public class GUITeleporter extends GuiScreen {
                     player.rotationYaw,
                     getLocationSafely(selected + selectionOffset).getName());
             DraconicEvolution.network.sendToServer(
-                    new TeleporterPacket(location, TeleporterPacket.UPDATEDESTINATION, selected + selectionOffset));
+                    new TeleporterPacket(TeleporterPacket.UPDATEDESTINATION, selected + selectionOffset, false));
             locations.set(selected + selectionOffset, location);
         }
 
@@ -479,6 +480,10 @@ public class GUITeleporter extends GuiScreen {
             locations.remove(selected + selectionOffset);
             if (selectionOffset > 0) selectionOffset--;
             if (selected >= locations.size()) selected--;
+            DraconicEvolution.network
+                    .sendToServer(new TeleporterPacket(TeleporterPacket.CHANGESELECTION, selected, false));
+            DraconicEvolution.network
+                    .sendToServer(new TeleporterPacket(TeleporterPacket.UPDATEOFFSET, selectionOffset, false));
         }
 
         if (button.id == 3 || button.id == 7) {
@@ -640,7 +645,7 @@ public class GUITeleporter extends GuiScreen {
                 player.rotationPitch,
                 player.rotationYaw,
                 name);
-        DraconicEvolution.network.sendToServer(new TeleporterPacket(currentLocation, TeleporterPacket.ADDDESTINATION));
+        DraconicEvolution.network.sendToServer(new TeleporterPacket(name, TeleporterPacket.ADDDESTINATION));
         locations.add(currentLocation);
     }
 
