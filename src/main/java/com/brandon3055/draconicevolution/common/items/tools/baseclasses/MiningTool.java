@@ -226,6 +226,11 @@ public abstract class MiningTool extends ToolBase implements IUpgradableItem {
                         z + zMax + 1));
         for (EntityItem item : items) {
             if (!player.worldObj.isRemote) {
+                // Store new drops directly, ticking hundreds of item entities is slow.
+                if (!item.isDead && item.age == 0 && player.inventory.addItemStackToInventory(item.getEntityItem())) {
+                    item.setDead();
+                    continue;
+                }
                 item.setLocationAndAngles(player.posX, player.posY, player.posZ, 0, 0);
                 ((EntityPlayerMP) player).playerNetServerHandler.sendPacket(new S18PacketEntityTeleport(item));
                 item.delayBeforeCanPickup = 0;
