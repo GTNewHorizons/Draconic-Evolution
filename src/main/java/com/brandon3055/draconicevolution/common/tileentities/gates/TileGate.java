@@ -30,15 +30,16 @@ public abstract class TileGate extends TileObjectSync implements IDEPeripheral {
     public abstract String getToolTip(int selector, boolean shift, boolean ctrl);
 
     public int getActualFlow() {
-        if (flowOverridden) return flowOverride;
+        if (flowOverridden) return Math.max(flowOverride, 0);
         if (signal == -1) signal = worldObj.getStrongestIndirectPower(xCoord, yCoord, zCoord);
-        return flowRSLow + (int) (((double) signal / 15D) * (double) (flowRSHigh - flowRSLow));
+        int flow = flowRSLow + (int) (((double) signal / 15D) * (double) (flowRSHigh - flowRSLow));
+        return Math.max(flow, 0);
     }
 
     @Override
     public void receiveObjectFromClient(int index, Object object) {
-        if (index == 0) flowRSLow = (Integer) object;
-        else if (index == 1) flowRSHigh = (Integer) object;
+        if (index == 0) flowRSLow = Math.max((Integer) object, 0);
+        else if (index == 1) flowRSHigh = Math.max((Integer) object, 0);
         worldObj.markBlockForUpdate(xCoord, yCoord, zCoord);
     }
 

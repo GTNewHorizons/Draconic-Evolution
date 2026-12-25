@@ -27,6 +27,7 @@ import com.brandon3055.draconicevolution.common.lib.References;
 import com.brandon3055.draconicevolution.common.tileentities.gates.TileFluidGate;
 import com.brandon3055.draconicevolution.common.tileentities.gates.TileFluxGate;
 import com.brandon3055.draconicevolution.common.tileentities.gates.TileGate;
+import com.brandon3055.draconicevolution.common.utils.PlayerUtils;
 import com.brandon3055.draconicevolution.common.utils.Utils;
 
 import cpw.mods.fml.relauncher.Side;
@@ -188,6 +189,7 @@ public class FlowGate extends BlockDE {
             float p_149727_7_, float p_149727_8_, float p_149727_9_) {
         if (world.isRemote && !(player.getHeldItem() != null && player.getHeldItem().getItem().equals(ModItems.wrench)))
             player.openGui(DraconicEvolution.instance, GuiHandler.GUIID_FLOW_GATE, world, x, y, z);
+        else if (!world.isRemote) PlayerUtils.onScreenOpened(player, world.getTileEntity(x, y, z));
         return true;
     }
 

@@ -23,6 +23,7 @@ import com.brandon3055.draconicevolution.common.lib.References;
 import com.brandon3055.draconicevolution.common.lib.Strings;
 import com.brandon3055.draconicevolution.common.tileentities.TileParticleGenerator;
 import com.brandon3055.draconicevolution.common.tileentities.multiblocktiles.TileEnergyStorageCore;
+import com.brandon3055.draconicevolution.common.utils.PlayerUtils;
 
 import cpw.mods.fml.common.network.internal.FMLNetworkHandler;
 import cpw.mods.fml.relauncher.Side;
@@ -73,6 +74,7 @@ public class ParticleGenerator extends BlockDE implements ITileEntityProvider {
             }
         } else {
             FMLNetworkHandler.openGui(player, DraconicEvolution.instance, GuiHandler.GUIID_PARTICLEGEN, world, x, y, z);
+            if (!world.isRemote) PlayerUtils.onScreenOpened(player, world.getTileEntity(x, y, z));
         }
         return true;
     }

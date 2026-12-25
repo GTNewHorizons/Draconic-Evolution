@@ -1,5 +1,7 @@
 package com.brandon3055.draconicevolution.common.network;
 
+import net.minecraft.util.MathHelper;
+
 import com.brandon3055.draconicevolution.common.container.ContainerPlayerDetector;
 import com.brandon3055.draconicevolution.common.tileentities.TilePlayerDetectorAdvanced;
 
@@ -45,7 +47,10 @@ public class PlayerDetectorButtonPacket implements IMessage {
             }
 
             switch (message.index) {
-                case 0 -> tile.range = message.value;
+                case 0 -> tile.range = MathHelper.clamp_int(
+                        message.value,
+                        TilePlayerDetectorAdvanced.MINIMUM_RANGE,
+                        TilePlayerDetectorAdvanced.MAXIMUM_RANGE);
                 case 1 -> tile.isInWhiteListMode = message.value == 1;
                 case 2 -> tile.isOutputInverted = message.value == 1;
             }

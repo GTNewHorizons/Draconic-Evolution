@@ -112,7 +112,7 @@ public class ContainerUpgradeModifier extends ContainerDataSync {
     }
 
     @Override
-    public void receiveSyncData(int index, int value) {
+    public void receiveClientData(int index, int value) {
         EnumUpgrade upgrade = EnumUpgrade.getUpgradeByIndex(index);
         int coreTier = value / 2;
         boolean addCore = value % 2 == 0;
@@ -131,10 +131,14 @@ public class ContainerUpgradeModifier extends ContainerDataSync {
         int coreSlots = upgradableItem.getUpgradeCap(stack);
         int totalCores = 0;
         int[] coresApplied = upgrade.getCoresApplied(stack);
-        for (EnumUpgrade u : upgradableItem.getUpgrades(stack)) totalCores += u.getCoresApplied(stack)[coreTier];
+        for (EnumUpgrade u : upgradableItem.getUpgrades(stack)) {
+            for (int cores : u.getCoresApplied(stack)) totalCores += cores;
+        }
 
         if (addCoreElseRemove) {
-            if (!player.inventory.hasItem(CORES_INDEX[coreTier]) || totalCores >= coreSlots
+            if (!upgradableItem.getUpgrades(stack).contains(upgrade) || coreTier > upgradableItem.getMaxTier(stack)
+                    || !player.inventory.hasItem(CORES_INDEX[coreTier])
+                    || totalCores >= coreSlots
                     || upgrade.getUpgradePoints(stack) >= upgradableItem.getMaxUpgradePoints(upgrade.index, stack))
                 return;
             coresApplied[coreTier]++;

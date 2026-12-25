@@ -1,11 +1,11 @@
 package com.brandon3055.draconicevolution.common.network;
 
+import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.init.Items;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagList;
 
-import com.brandon3055.draconicevolution.DraconicEvolution;
 import com.brandon3055.draconicevolution.common.ModItems;
 import com.brandon3055.draconicevolution.common.handler.ConfigHandler;
 import com.brandon3055.draconicevolution.common.utils.ItemNBTHelper;
@@ -31,10 +31,13 @@ public class TeleporterPacket implements IMessage {
     public static final int SCROLL = 9;
     public static final int MOVELOCATION = 10;
 
+    public static final int MAX_LOCATIONS = 100;
+    public static final int MAX_NAME_LENGTH = 40;
+
     private int data = 0;
     private boolean dataB;
     private byte function = -1;
-    private Teleporter.TeleportLocation location;
+    private String name;
 
     public TeleporterPacket() {}
 
@@ -44,30 +47,22 @@ public class TeleporterPacket implements IMessage {
         this.dataB = b;
     }
 
-    public TeleporterPacket(Teleporter.TeleportLocation location, int function) {
-        this.location = location;
+    public TeleporterPacket(String name, int function) {
+        this.name = name;
         this.function = (byte) function;
     }
 
-    public TeleporterPacket(Teleporter.TeleportLocation location, int function, int data) {
+    public TeleporterPacket(String name, int function, int data) {
         this.data = data;
-        this.location = location;
+        this.name = name;
         this.function = (byte) function;
     }
 
     @Override
     public void toBytes(ByteBuf bytes) {
         bytes.writeByte(function);
-        if (function == ADDDESTINATION || function == UPDATEDESTINATION) {
-            bytes.writeDouble(location.getXCoord());
-            bytes.writeDouble(location.getYCoord());
-            bytes.writeDouble(location.getZCoord());
-            bytes.writeInt(location.getDimension());
-            bytes.writeFloat(location.getPitch());
-            bytes.writeFloat(location.getYaw());
-            ByteBufUtils.writeUTF8String(bytes, location.getName());
-            // ByteBufUtils.writeUTF8String(bytes, location.getDimensionName());
-            if (function == UPDATEDESTINATION) bytes.writeInt(data);
+        if (function == ADDDESTINATION) {
+            ByteBufUtils.writeUTF8String(bytes, name);
         }
 
         if (function == UPDATELOCK || function == MOVELOCATION) {
@@ -78,12 +73,13 @@ public class TeleporterPacket implements IMessage {
         if (function == UPDATEOFFSET || function == CHANGESELECTION
                 || function == REMOVEDESTINATION
                 || function == ADDFUEL
+                || function == UPDATEDESTINATION
                 || function == SCROLL) {
             bytes.writeInt(data);
         }
 
         if (function == UPDATENAME) {
-            ByteBufUtils.writeUTF8String(bytes, location.getName());
+            ByteBufUtils.writeUTF8String(bytes, name);
             bytes.writeInt(data);
         }
 
@@ -95,17 +91,8 @@ public class TeleporterPacket implements IMessage {
     @Override
     public void fromBytes(ByteBuf bytes) {
         function = bytes.readByte();
-        if (function == ADDDESTINATION || function == UPDATEDESTINATION) {
-            location = new Teleporter.TeleportLocation();
-            location.setXCoord(bytes.readDouble());
-            location.setYCoord(bytes.readDouble());
-            location.setZCoord(bytes.readDouble());
-            location.setDimension(bytes.readInt());
-            location.setPitch(bytes.readFloat());
-            location.setYaw(bytes.readFloat());
-            location.setName(ByteBufUtils.readUTF8String(bytes));
-            // location.setDimentionName(ByteBufUtils.readUTF8String(bytes));
-            if (function == UPDATEDESTINATION) data = bytes.readInt();
+        if (function == ADDDESTINATION) {
+            name = ByteBufUtils.readUTF8String(bytes);
         }
 
         if (function == UPDATELOCK || function == MOVELOCATION) {
@@ -116,13 +103,13 @@ public class TeleporterPacket implements IMessage {
         if (function == UPDATEOFFSET || function == CHANGESELECTION
                 || function == REMOVEDESTINATION
                 || function == ADDFUEL
+                || function == UPDATEDESTINATION
                 || function == SCROLL) {
             data = bytes.readInt();
         }
 
         if (function == UPDATENAME) {
-            location = new Teleporter.TeleportLocation();
-            location.setName(ByteBufUtils.readUTF8String(bytes));
+            name = ByteBufUtils.readUTF8String(bytes);
             data = bytes.readInt();
         }
 
@@ -135,7 +122,8 @@ public class TeleporterPacket implements IMessage {
 
         @Override
         public IMessage onMessage(TeleporterPacket message, MessageContext ctx) {
-            ItemStack teleporter = ctx.getServerHandler().playerEntity.getHeldItem();
+            EntityPlayerMP player = ctx.getServerHandler().playerEntity;
+            ItemStack teleporter = player.getHeldItem();
             if (teleporter == null || teleporter.getItem() != ModItems.teleporterMKII) return null;
 
             NBTTagCompound compound = teleporter.getTagCompound();
@@ -143,12 +131,22 @@ public class TeleporterPacket implements IMessage {
             NBTTagList list = (NBTTagList) compound.getTag("Locations");
             if (list == null) list = new NBTTagList();
 
+            if (message.function == UPDATEDESTINATION || message.function == UPDATELOCK
+                    || message.function == REMOVEDESTINATION
+                    || message.function == UPDATENAME
+                    || message.function == TELEPORT) {
+                if (message.data < 0 || message.data >= list.tagCount()) return null;
+            }
+
+            if (message.name != null && message.name.length() > MAX_NAME_LENGTH) return null;
+
             if (message.function == ADDDESTINATION) {
+                if (list.tagCount() >= MAX_LOCATIONS) return null;
                 NBTTagCompound tag = new NBTTagCompound();
-                message.location.setDimentionName(
-                        DraconicEvolution.proxy.getMCServer()
-                                .worldServerForDimension(message.location.getDimension()).provider.getDimensionName());
-                message.location.writeToNBT(tag);
+                Teleporter.TeleportLocation location = new Teleporter.TeleportLocation();
+                location.setName(message.name);
+                setToPlayer(location, player);
+                location.writeToNBT(tag);
                 list.appendTag(tag);
                 compound.setTag("Locations", list);
                 teleporter.setTagCompound(compound);
@@ -180,10 +178,10 @@ public class TeleporterPacket implements IMessage {
 
             if (message.function == UPDATEDESTINATION) {
                 NBTTagCompound tag = list.getCompoundTagAt(message.data);
-                message.location.setDimentionName(
-                        DraconicEvolution.proxy.getMCServer()
-                                .worldServerForDimension(message.location.getDimension()).provider.getDimensionName());
-                message.location.writeToNBT(tag);
+                Teleporter.TeleportLocation location = new Teleporter.TeleportLocation();
+                location.readFromNBT(tag);
+                setToPlayer(location, player);
+                location.writeToNBT(tag);
                 list.func_150304_a(message.data, tag);
                 compound.setTag("Locations", list);
                 teleporter.setTagCompound(compound);
@@ -202,18 +200,20 @@ public class TeleporterPacket implements IMessage {
             }
 
             if (message.function == UPDATENAME) {
-                list.getCompoundTagAt(message.data).setString("Name", message.location.getName());
+                list.getCompoundTagAt(message.data).setString("Name", message.name);
                 compound.setTag("Locations", list);
                 teleporter.setTagCompound(compound);
             }
 
             if (message.function == TELEPORT) {
                 int fuel = ItemNBTHelper.getInteger(teleporter, "Fuel", 0);
-                if (!ctx.getServerHandler().playerEntity.capabilities.isCreativeMode)
+                if (!player.capabilities.isCreativeMode) {
+                    if (fuel <= 0) return null;
                     ItemNBTHelper.setInteger(teleporter, "Fuel", fuel - 1);
+                }
                 Teleporter.TeleportLocation destination = new Teleporter.TeleportLocation();
                 destination.readFromNBT(list.getCompoundTagAt(message.data));
-                destination.sendEntityToCoords(ctx.getServerHandler().playerEntity);
+                destination.sendEntityToCoords(player);
             }
 
             if (message.function == MOVELOCATION) {
@@ -221,6 +221,9 @@ public class TeleporterPacket implements IMessage {
                 int selectionOffset = ItemNBTHelper.getInteger(teleporter, "SelectionOffset", 0);
                 int maxSelect = Math.min(list.tagCount() - 1, 11);
                 int maxOffset = Math.max(list.tagCount() - 12, 0);
+                if (selected < 0 || selected > maxSelect || selectionOffset < 0 || selectionOffset > maxOffset) {
+                    return null;
+                }
 
                 if (message.dataB) // up
                 {
@@ -259,8 +262,8 @@ public class TeleporterPacket implements IMessage {
                 int fuel = ItemNBTHelper.getInteger(teleporter, "Fuel", 0);
                 int count = 0;
                 for (int i = 0; i < message.data; i++) {
-                    if (ctx.getServerHandler().playerEntity.inventory.hasItem(Items.ender_pearl)) {
-                        ctx.getServerHandler().playerEntity.inventory.consumeInventoryItem(Items.ender_pearl);
+                    if (player.inventory.hasItem(Items.ender_pearl)) {
+                        player.inventory.consumeInventoryItem(Items.ender_pearl);
                         count++;
                     } else break;
                 }
@@ -275,6 +278,16 @@ public class TeleporterPacket implements IMessage {
                 ItemNBTHelper.setInteger(teleporter, "SelectionOffset", message.data);
             }
             return null;
+        }
+
+        private static void setToPlayer(Teleporter.TeleportLocation location, EntityPlayerMP player) {
+            location.setXCoord(player.posX);
+            location.setYCoord(player.posY);
+            location.setZCoord(player.posZ);
+            location.setPitch(player.rotationPitch);
+            location.setYaw(player.rotationYaw);
+            location.setDimension(player.dimension);
+            location.setDimentionName(player.worldObj.provider.getDimensionName());
         }
     }
 }
