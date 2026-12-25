@@ -10,13 +10,10 @@ import java.util.Map;
 import net.minecraft.block.Block;
 import net.minecraft.block.material.MaterialLiquid;
 import net.minecraft.client.Minecraft;
-import net.minecraft.enchantment.EnchantmentHelper;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
-import net.minecraft.init.Blocks;
-import net.minecraft.item.Item;
 import net.minecraft.item.ItemBlock;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
@@ -264,6 +261,7 @@ public abstract class MiningTool extends ToolBase implements IUpgradableItem {
                 || refStrength / strength > 10f && !player.capabilities.isCreativeMode)
             return;
 
+        int exp = 0;
         if (!world.isRemote) {
             BlockEvent.BreakEvent event = ForgeHooks
                     .onBlockBreakEvent(world, world.getWorldInfo().getGameType(), (EntityPlayerMP) player, x, y, z);
@@ -271,6 +269,7 @@ public abstract class MiningTool extends ToolBase implements IUpgradableItem {
                 ((EntityPlayerMP) player).playerNetServerHandler.sendPacket(new S23PacketBlockChange(x, y, z, world));
                 return;
             }
+            exp = event.getExpToDrop();
         }
 
         int scaledPower = energyPerOperation + (totalSize * (energyPerOperation / 10));
@@ -294,45 +293,13 @@ public abstract class MiningTool extends ToolBase implements IUpgradableItem {
 
         if (!world.isRemote) {
 
+            // Same order as ItemInWorldManager.tryHarvestBlock. breakAOEBlocks moves the drops to the player.
             block.onBlockHarvested(world, x, y, z, meta, player);
-
-            ArrayList<ItemStack> drops = new ArrayList<>();
-
-            boolean silkTouchBreak = block.canSilkHarvest(world, player, x, y, z, meta)
-                    && EnchantmentHelper.getSilkTouchModifier(player);
-
-            if (silkTouchBreak) {
-                ItemStack silkTouchDrop = new ItemStack(Item.getItemFromBlock(block), 1, meta);
-                drops.add(silkTouchDrop);
-            } else {
-                int fortuneLevel = EnchantmentHelper.getFortuneModifier(player);
-                drops = block.getDrops(world, x, y, z, meta, fortuneLevel);
-            }
-
-            for (ItemStack is : drops) {
-                if (!player.inventory.addItemStackToInventory(is)) {
-                    if (world.getGameRules().getGameRuleBooleanValue("doTileDrops") && !world.restoringBlockSnapshots) {
-                        float f = 0.7F;
-                        double d0 = (double) (world.rand.nextFloat() * f) + (double) (1.0F - f) * 0.5D;
-                        double d1 = (double) (world.rand.nextFloat() * f) + (double) (1.0F - f) * 0.5D;
-                        double d2 = (double) (world.rand.nextFloat() * f) + (double) (1.0F - f) * 0.5D;
-                        EntityItem entityitem = new EntityItem(
-                                world,
-                                (double) x + d0,
-                                (double) y + d1,
-                                (double) z + d2,
-                                is);
-                        entityitem.delayBeforeCanPickup = 10;
-                        world.spawnEntityInWorld(entityitem);
-                    }
-                }
-            }
-            block.onBlockDestroyedByPlayer(world, x, y, z, meta);
-            world.setBlock(x, y, z, Blocks.air, 0, 2);
-            player.addExhaustion(-0.025F);
-
-            if (!silkTouchBreak && block.getExpDrop(world, meta, EnchantmentHelper.getFortuneModifier(player)) > 0) {
-                player.addExperience(block.getExpDrop(world, meta, EnchantmentHelper.getFortuneModifier(player)));
+            if (block.removedByPlayer(world, player, x, y, z, true)) {
+                block.onBlockDestroyedByPlayer(world, x, y, z, meta);
+                block.harvestBlock(world, player, x, y, z, meta);
+                player.addExhaustion(-0.025F);
+                if (exp > 0) player.addExperience(exp);
             }
 
             EntityPlayerMP mpPlayer = (EntityPlayerMP) player;
