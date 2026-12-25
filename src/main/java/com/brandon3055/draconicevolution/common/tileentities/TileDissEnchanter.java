@@ -56,6 +56,12 @@ public class TileDissEnchanter extends TileEntity implements ISidedInventory {
         }
     }
 
+    @Override
+    public void markDirty() {
+        super.markDirty();
+        if (worldObj != null && !worldObj.isRemote) onInventoryChanged();
+    }
+
     public void onInventoryChanged() {
         boolean flag = true;
         if (items[2] != null || items[1] == null || items[0] == null) {
@@ -97,6 +103,7 @@ public class TileDissEnchanter extends TileEntity implements ISidedInventory {
     }
 
     public void buttonClick(EntityPlayer player) {
+        if (!worldObj.isRemote) onInventoryChanged();
         if (!isValidRecipe) return;
         if (player != null) {
             if (player.experienceLevel < dissenchantCost && !player.capabilities.isCreativeMode) return;
