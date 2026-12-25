@@ -1,5 +1,6 @@
 package com.brandon3055.draconicevolution.common.inventory;
 
+import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.inventory.IInventory;
 import net.minecraft.inventory.Slot;
 import net.minecraft.item.ItemStack;
@@ -13,6 +14,11 @@ public class SlotFakeItem extends Slot {
     @Override
     public boolean isItemValid(ItemStack stack) {
         // this is here so NEI CheatItemHandler does not eat the handleDragNDrop event
+        return false;
+    }
+
+    @Override
+    public boolean canTakeStack(EntityPlayer player) {
         return false;
     }
 

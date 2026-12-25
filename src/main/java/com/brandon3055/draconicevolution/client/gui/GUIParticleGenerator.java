@@ -7,7 +7,7 @@ import java.util.Map;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.FontRenderer;
 import net.minecraft.client.gui.GuiButton;
-import net.minecraft.client.gui.GuiScreen;
+import net.minecraft.client.gui.inventory.GuiContainer;
 import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.StatCollector;
@@ -17,11 +17,12 @@ import org.lwjgl.input.Keyboard;
 import org.lwjgl.opengl.GL11;
 
 import com.brandon3055.draconicevolution.DraconicEvolution;
+import com.brandon3055.draconicevolution.common.container.ContainerButtonScreen;
 import com.brandon3055.draconicevolution.common.lib.References;
 import com.brandon3055.draconicevolution.common.network.ParticleGenPacket;
 import com.brandon3055.draconicevolution.common.tileentities.TileParticleGenerator;
 
-public class GUIParticleGenerator extends GuiScreen {
+public class GUIParticleGenerator extends GuiContainer {
 
     private interface IProperty {
 
@@ -150,8 +151,6 @@ public class GUIParticleGenerator extends GuiScreen {
         }
     }
 
-    private final int xSize = 212;
-    private final int ySize = 198;
     private final ResourceLocation guiTexture = new ResourceLocation(
             References.MODID.toLowerCase(),
             "textures/gui/ParticleGenerator.png");
@@ -181,11 +180,12 @@ public class GUIParticleGenerator extends GuiScreen {
     private GuiButton settingsSaver;
 
     public GUIParticleGenerator(TileParticleGenerator particleGenerator) {
-        super();
+        super(new ContainerButtonScreen(particleGenerator));
         this.particleGenerator = particleGenerator;
         this.properties = new HashMap<>();
+        this.xSize = 212;
+        this.ySize = 198;
         syncWithServer();
-        updateScreen();
     }
 
     private static final String[] infoText = {
@@ -205,8 +205,12 @@ public class GUIParticleGenerator extends GuiScreen {
                     + StringEscapeUtils.unescapeJava(StatCollector.translateToLocal("gui.de.particleGenerator.info.6")),
             StringEscapeUtils.escapeJava(StatCollector.translateToLocal("gui.de.particleGenerator.info.7")) };
 
+    /** Not darkened, so you can see what the settings do. */
     @Override
-    public void drawScreen(int x, int y, float partialTicks) {
+    public void drawDefaultBackground() {}
+
+    @Override
+    protected void drawGuiContainerBackgroundLayer(float partialTicks, int x, int y) {
         GL11.glColor4f(1.0F, 1.0F, 1.0F, 1.0F);
         Minecraft.getMinecraft().renderEngine.bindTexture(guiTexture);
         int posX = (this.width - xSize) / 2;
@@ -279,13 +283,12 @@ public class GUIParticleGenerator extends GuiScreen {
         fontRendererObj.drawStringWithShadow("Shift: +-10", posX + 215, posY + 21, 0xFFFFFF);
         fontRendererObj.drawStringWithShadow("Ctrl: +-50", posX + 215, posY + 31, 0xFFFFFF);
         fontRendererObj.drawStringWithShadow("Shift+Ctrl: +-100", posX + 215, posY + 41, 0xFFFFFF);
-
-        super.drawScreen(x, y, partialTicks);
     }
 
     @Override
     @SuppressWarnings("unchecked")
     public void initGui() {
+        super.initGui();
         int posX = (this.width - xSize) / 2;
         int posY = (this.height - ySize) / 2;
         buttonList.clear();
