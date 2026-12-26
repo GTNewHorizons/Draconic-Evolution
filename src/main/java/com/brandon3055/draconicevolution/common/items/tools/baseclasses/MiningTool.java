@@ -196,6 +196,7 @@ public abstract class MiningTool extends ToolBase implements IUpgradableItem {
             }
         }
 
+        Map<Integer, Float> strengths = new HashMap<>();
         if (!player.worldObj.isRemote) areaMiner = player;
         try {
             for (int xPos = x - xMin; xPos <= x + xMax; xPos++) {
@@ -210,6 +211,7 @@ public abstract class MiningTool extends ToolBase implements IUpgradableItem {
                                 breakRadius * ((breakDepth / 2) + 1),
                                 player,
                                 refStrength,
+                                strengths,
                                 Math.abs(x - xPos) <= 1 && Math.abs(y - yPos) <= 1 && Math.abs(z - zPos) <= 1,
                                 blockMap);
                     }
@@ -258,7 +260,8 @@ public abstract class MiningTool extends ToolBase implements IUpgradableItem {
     }
 
     protected void breakExtraBlock(ItemStack stack, World world, int x, int y, int z, int totalSize,
-            EntityPlayer player, float refStrength, boolean breakSound, Map<Block, Integer> blockMap) {
+            EntityPlayer player, float refStrength, Map<Integer, Float> strengths, boolean breakSound,
+            Map<Block, Integer> blockMap) {
         Block block = world.getBlock(x, y, z);
         if (block.isAir(world, x, y, z)) return;
 
@@ -276,7 +279,13 @@ public abstract class MiningTool extends ToolBase implements IUpgradableItem {
 
         if (!effective) return;
 
-        float strength = ForgeHooks.blockStrength(block, player, world, x, y, z);
+        // Measured once per kind of block, as every measurement asks all other mods. A tile entity can change the
+        // hardness and an empty tool is slower, so those are always measured.
+        float strength = block.hasTileEntity(meta) || getEnergyStored(stack) < energyPerOperation
+                ? ForgeHooks.blockStrength(block, player, world, x, y, z)
+                : strengths.computeIfAbsent(
+                        Block.getIdFromBlock(block) << 16 | meta,
+                        key -> ForgeHooks.blockStrength(block, player, world, x, y, z));
 
         if (!player.canHarvestBlock(block) || !ForgeHooks.canHarvestBlock(block, player, meta)
                 || refStrength / strength > 10f && !player.capabilities.isCreativeMode)
