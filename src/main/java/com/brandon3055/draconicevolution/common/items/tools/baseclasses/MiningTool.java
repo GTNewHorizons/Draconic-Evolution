@@ -8,6 +8,7 @@ import java.util.List;
 import java.util.Map;
 
 import net.minecraft.block.Block;
+import net.minecraft.block.material.Material;
 import net.minecraft.block.material.MaterialLiquid;
 import net.minecraft.client.Minecraft;
 import net.minecraft.enchantment.EnchantmentHelper;
@@ -15,14 +16,13 @@ import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
-import net.minecraft.init.Blocks;
-import net.minecraft.item.Item;
 import net.minecraft.item.ItemBlock;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.network.play.client.C07PacketPlayerDigging;
 import net.minecraft.network.play.server.S18PacketEntityTeleport;
 import net.minecraft.network.play.server.S23PacketBlockChange;
+import net.minecraft.stats.StatList;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.util.ChatComponentTranslation;
@@ -30,6 +30,7 @@ import net.minecraft.util.MovingObjectPosition;
 import net.minecraft.util.StatCollector;
 import net.minecraft.world.World;
 import net.minecraftforge.common.ForgeHooks;
+import net.minecraftforge.event.ForgeEventFactory;
 import net.minecraftforge.event.world.BlockEvent;
 
 import com.brandon3055.draconicevolution.common.handler.ConfigHandler;
@@ -39,11 +40,15 @@ import com.brandon3055.draconicevolution.common.utils.IUpgradableItem;
 import com.brandon3055.draconicevolution.common.utils.InfoHelper;
 import com.brandon3055.draconicevolution.common.utils.ItemConfigField;
 import com.brandon3055.draconicevolution.common.utils.ItemNBTHelper;
+import com.brandon3055.draconicevolution.integration.ModHelper;
 
 /**
  * Created by Brandon on 2/01/2015. Modified by bartimaeusnek on 23/05/2018
  */
 public abstract class MiningTool extends ToolBase implements IUpgradableItem {
+
+    /** The player area mining right now. Only used on the server thread. */
+    private static EntityPlayer areaMiner;
 
     public MiningTool(ToolMaterial material) {
         super(0, material, null);
@@ -191,33 +196,30 @@ public abstract class MiningTool extends ToolBase implements IUpgradableItem {
             }
         }
 
-        for (int xPos = x - xMin; xPos <= x + xMax; xPos++) {
-            for (int yPos = y + yOffset - yMin; yPos <= y + yOffset + yMax; yPos++) {
-                for (int zPos = z - zMin; zPos <= z + zMax; zPos++) {
-                    player.worldObj.getChunkFromBlockCoords(xPos, zPos).sendUpdates = false;
-                    breakExtraBlock(
-                            stack,
-                            player.worldObj,
-                            xPos,
-                            yPos,
-                            zPos,
-                            breakRadius * ((breakDepth / 2) + 1),
-                            player,
-                            refStrength,
-                            Math.abs(x - xPos) <= 1 && Math.abs(y - yPos) <= 1 && Math.abs(z - zPos) <= 1,
-                            blockMap);
+        Map<Integer, Float> strengths = new HashMap<>();
+        if (!player.worldObj.isRemote) areaMiner = player;
+        try {
+            for (int xPos = x - xMin; xPos <= x + xMax; xPos++) {
+                for (int yPos = y + yOffset - yMin; yPos <= y + yOffset + yMax; yPos++) {
+                    for (int zPos = z - zMin; zPos <= z + zMax; zPos++) {
+                        breakExtraBlock(
+                                stack,
+                                player.worldObj,
+                                xPos,
+                                yPos,
+                                zPos,
+                                breakRadius * ((breakDepth / 2) + 1),
+                                player,
+                                refStrength,
+                                strengths,
+                                Math.abs(x - xPos) <= 1 && Math.abs(y - yPos) <= 1 && Math.abs(z - zPos) <= 1,
+                                blockMap);
+                    }
                 }
             }
+        } finally {
+            if (!player.worldObj.isRemote) areaMiner = null;
         }
-        for (int xPos = x - xMin; xPos <= x + xMax; xPos++) {
-            for (int yPos = y + yOffset - yMin; yPos <= y + yOffset + yMax; yPos++) {
-                for (int zPos = z - zMin; zPos <= z + zMax; zPos++) {
-                    player.worldObj.getChunkFromBlockCoords(x, z).sendUpdates = true;
-                    player.worldObj.getChunkFromBlockCoords(x, z).isModified = true;
-                }
-            }
-        }
-
         List<EntityItem> items = player.worldObj.getEntitiesWithinAABB(
                 EntityItem.class,
                 AxisAlignedBB.getBoundingBox(
@@ -239,11 +241,25 @@ public abstract class MiningTool extends ToolBase implements IUpgradableItem {
         return true;
     }
 
-    protected void breakExtraBlock(ItemStack stack, World world, int x, int y, int z, int totalSize,
-            EntityPlayer player, float refStrength, boolean breakSound, Map<Block, Integer> blockMap) {
-        if (world.isAirBlock(x, y, z)) return;
+    /**
+     * Stores area mining drops in the inventory without spawning an item entity for each of them. Whatever does not fit
+     * stays in the event and drops normally.
+     */
+    public static void storeDrops(BlockEvent.HarvestDropsEvent event) {
+        if (event.world.isRemote || areaMiner == null
+                || event.harvester != areaMiner
+                || event.dropChance < 1F
+                || !event.world.getGameRules().getGameRuleBooleanValue("doTileDrops"))
+            return;
+        event.drops.removeIf(areaMiner.inventory::addItemStackToInventory);
+    }
 
+    protected void breakExtraBlock(ItemStack stack, World world, int x, int y, int z, int totalSize,
+            EntityPlayer player, float refStrength, Map<Integer, Float> strengths, boolean breakSound,
+            Map<Block, Integer> blockMap) {
         Block block = world.getBlock(x, y, z);
+        if (block.isAir(world, x, y, z)) return;
+
         if (block.getMaterial() instanceof MaterialLiquid
                 || (block.getBlockHardness(world, x, y, x) == -1 && !player.capabilities.isCreativeMode))
             return;
@@ -258,12 +274,19 @@ public abstract class MiningTool extends ToolBase implements IUpgradableItem {
 
         if (!effective) return;
 
-        float strength = ForgeHooks.blockStrength(block, player, world, x, y, z);
+        // Measured once per kind of block, as every measurement asks all other mods. A tile entity can change the
+        // hardness and an empty tool is slower, so those are always measured.
+        float strength = block.hasTileEntity(meta) || getEnergyStored(stack) < energyPerOperation
+                ? ForgeHooks.blockStrength(block, player, world, x, y, z)
+                : strengths.computeIfAbsent(
+                        Block.getIdFromBlock(block) << 16 | meta,
+                        key -> ForgeHooks.blockStrength(block, player, world, x, y, z));
 
         if (!player.canHarvestBlock(block) || !ForgeHooks.canHarvestBlock(block, player, meta)
                 || refStrength / strength > 10f && !player.capabilities.isCreativeMode)
             return;
 
+        int exp = 0;
         if (!world.isRemote) {
             BlockEvent.BreakEvent event = ForgeHooks
                     .onBlockBreakEvent(world, world.getWorldInfo().getGameType(), (EntityPlayerMP) player, x, y, z);
@@ -271,6 +294,7 @@ public abstract class MiningTool extends ToolBase implements IUpgradableItem {
                 ((EntityPlayerMP) player).playerNetServerHandler.sendPacket(new S23PacketBlockChange(x, y, z, world));
                 return;
             }
+            exp = event.getExpToDrop();
         }
 
         int scaledPower = energyPerOperation + (totalSize * (energyPerOperation / 10));
@@ -294,49 +318,21 @@ public abstract class MiningTool extends ToolBase implements IUpgradableItem {
 
         if (!world.isRemote) {
 
+            // Same order as ItemInWorldManager.tryHarvestBlock.
             block.onBlockHarvested(world, x, y, z, meta, player);
-
-            ArrayList<ItemStack> drops = new ArrayList<>();
-
-            boolean silkTouchBreak = block.canSilkHarvest(world, player, x, y, z, meta)
-                    && EnchantmentHelper.getSilkTouchModifier(player);
-
-            if (silkTouchBreak) {
-                ItemStack silkTouchDrop = new ItemStack(Item.getItemFromBlock(block), 1, meta);
-                drops.add(silkTouchDrop);
+            // LittleTiles refuses removal here and expects area tools to harvest the whole block directly.
+            boolean littleTiles = ModHelper.isLittleTiles(block);
+            if (littleTiles || block.removedByPlayer(world, player, x, y, z, true)) {
+                block.onBlockDestroyedByPlayer(world, x, y, z, meta);
+                if (block.getMaterial() == Material.ice) harvestIce(world, player, block, x, y, z, meta);
+                else block.harvestBlock(world, player, x, y, z, meta);
+                if (littleTiles) world.setBlockToAir(x, y, z);
+                player.addExhaustion(-0.025F);
+                if (exp > 0) player.addExperience(exp);
             } else {
-                int fortuneLevel = EnchantmentHelper.getFortuneModifier(player);
-                drops = block.getDrops(world, x, y, z, meta, fortuneLevel);
+                // The client already removed the block. Successful breaks are synced by the world.
+                ((EntityPlayerMP) player).playerNetServerHandler.sendPacket(new S23PacketBlockChange(x, y, z, world));
             }
-
-            for (ItemStack is : drops) {
-                if (!player.inventory.addItemStackToInventory(is)) {
-                    if (world.getGameRules().getGameRuleBooleanValue("doTileDrops") && !world.restoringBlockSnapshots) {
-                        float f = 0.7F;
-                        double d0 = (double) (world.rand.nextFloat() * f) + (double) (1.0F - f) * 0.5D;
-                        double d1 = (double) (world.rand.nextFloat() * f) + (double) (1.0F - f) * 0.5D;
-                        double d2 = (double) (world.rand.nextFloat() * f) + (double) (1.0F - f) * 0.5D;
-                        EntityItem entityitem = new EntityItem(
-                                world,
-                                (double) x + d0,
-                                (double) y + d1,
-                                (double) z + d2,
-                                is);
-                        entityitem.delayBeforeCanPickup = 10;
-                        world.spawnEntityInWorld(entityitem);
-                    }
-                }
-            }
-            block.onBlockDestroyedByPlayer(world, x, y, z, meta);
-            world.setBlock(x, y, z, Blocks.air, 0, 2);
-            player.addExhaustion(-0.025F);
-
-            if (!silkTouchBreak && block.getExpDrop(world, meta, EnchantmentHelper.getFortuneModifier(player)) > 0) {
-                player.addExperience(block.getExpDrop(world, meta, EnchantmentHelper.getFortuneModifier(player)));
-            }
-
-            EntityPlayerMP mpPlayer = (EntityPlayerMP) player;
-            mpPlayer.playerNetServerHandler.sendPacket(new S23PacketBlockChange(x, y, z, world));
 
         } else {
             if (breakSound) world.playAuxSFX(2001, x, y, z, Block.getIdFromBlock(block) + (meta << 12));
@@ -346,6 +342,25 @@ public abstract class MiningTool extends ToolBase implements IUpgradableItem {
 
             Minecraft.getMinecraft().getNetHandler().addToSendQueue(
                     new C07PacketPlayerDigging(2, x, y, z, Minecraft.getMinecraft().objectMouseOver.sideHit));
+        }
+    }
+
+    /** Harvests ice without leaving water behind, which would flood the mined area. */
+    private static void harvestIce(World world, EntityPlayer player, Block block, int x, int y, int z, int meta) {
+        player.addStat(StatList.mineBlockStatArray[Block.getIdFromBlock(block)], 1);
+        player.addExhaustion(0.025F);
+        boolean silk = EnchantmentHelper.getSilkTouchModifier(player)
+                && block.canSilkHarvest(world, player, x, y, z, meta);
+        int fortune = silk ? 0 : EnchantmentHelper.getFortuneModifier(player);
+        ArrayList<ItemStack> drops = new ArrayList<>();
+        if (silk) drops.add(new ItemStack(block, 1, meta));
+        else drops = block.getDrops(world, x, y, z, meta, fortune);
+        float chance = ForgeEventFactory
+                .fireBlockHarvesting(drops, world, block, x, y, z, meta, fortune, 1F, silk, player);
+        if (!world.getGameRules().getGameRuleBooleanValue("doTileDrops")) return;
+        for (ItemStack drop : drops) {
+            if (world.rand.nextFloat() <= chance)
+                world.spawnEntityInWorld(new EntityItem(world, x + 0.5, y + 0.5, z + 0.5, drop));
         }
     }
 

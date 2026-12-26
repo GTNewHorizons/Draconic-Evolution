@@ -40,6 +40,7 @@ import net.minecraftforge.event.entity.player.ItemTooltipEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.event.entity.player.PlayerUseItemEvent;
+import net.minecraftforge.event.world.BlockEvent;
 import net.minecraftforge.event.world.WorldEvent;
 
 import com.brandon3055.draconicevolution.DraconicEvolution;
@@ -49,6 +50,7 @@ import com.brandon3055.draconicevolution.common.entity.EntityCustomDragon;
 import com.brandon3055.draconicevolution.common.entity.EntityDragonHeart;
 import com.brandon3055.draconicevolution.common.entity.ExtendedPlayer;
 import com.brandon3055.draconicevolution.common.items.armor.ArmorSummary;
+import com.brandon3055.draconicevolution.common.items.tools.baseclasses.MiningTool;
 import com.brandon3055.draconicevolution.common.network.MountUpdatePacket;
 import com.brandon3055.draconicevolution.common.network.SpeedRequestPacket;
 import com.brandon3055.draconicevolution.common.tileentities.TileGrinder;
@@ -395,6 +397,12 @@ public class MinecraftForgeEventHandler {
 
             event.newSpeed = newDigSpeed;
         }
+    }
+
+    /** Runs last so other mods can change the drops first. */
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public void harvestDrops(BlockEvent.HarvestDropsEvent event) {
+        MiningTool.storeDrops(event);
     }
 
     @SubscribeEvent
