@@ -8,8 +8,10 @@ import java.util.List;
 import java.util.Map;
 
 import net.minecraft.block.Block;
+import net.minecraft.block.material.Material;
 import net.minecraft.block.material.MaterialLiquid;
 import net.minecraft.client.Minecraft;
+import net.minecraft.enchantment.EnchantmentHelper;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.player.EntityPlayer;
@@ -20,6 +22,7 @@ import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.network.play.client.C07PacketPlayerDigging;
 import net.minecraft.network.play.server.S18PacketEntityTeleport;
 import net.minecraft.network.play.server.S23PacketBlockChange;
+import net.minecraft.stats.StatList;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.util.ChatComponentTranslation;
@@ -27,6 +30,7 @@ import net.minecraft.util.MovingObjectPosition;
 import net.minecraft.util.StatCollector;
 import net.minecraft.world.World;
 import net.minecraftforge.common.ForgeHooks;
+import net.minecraftforge.event.ForgeEventFactory;
 import net.minecraftforge.event.world.BlockEvent;
 
 import com.brandon3055.draconicevolution.common.handler.ConfigHandler;
@@ -36,6 +40,7 @@ import com.brandon3055.draconicevolution.common.utils.IUpgradableItem;
 import com.brandon3055.draconicevolution.common.utils.InfoHelper;
 import com.brandon3055.draconicevolution.common.utils.ItemConfigField;
 import com.brandon3055.draconicevolution.common.utils.ItemNBTHelper;
+import com.brandon3055.draconicevolution.integration.ModHelper;
 
 /**
  * Created by Brandon on 2/01/2015. Modified by bartimaeusnek on 23/05/2018
@@ -311,9 +316,13 @@ public abstract class MiningTool extends ToolBase implements IUpgradableItem {
 
             // Same order as ItemInWorldManager.tryHarvestBlock.
             block.onBlockHarvested(world, x, y, z, meta, player);
-            if (block.removedByPlayer(world, player, x, y, z, true)) {
+            // LittleTiles refuses removal here and expects area tools to harvest the whole block directly.
+            boolean littleTiles = ModHelper.isLittleTiles(block);
+            if (littleTiles || block.removedByPlayer(world, player, x, y, z, true)) {
                 block.onBlockDestroyedByPlayer(world, x, y, z, meta);
-                block.harvestBlock(world, player, x, y, z, meta);
+                if (block.getMaterial() == Material.ice) harvestIce(world, player, block, x, y, z, meta);
+                else block.harvestBlock(world, player, x, y, z, meta);
+                if (littleTiles) world.setBlockToAir(x, y, z);
                 player.addExhaustion(-0.025F);
                 if (exp > 0) player.addExperience(exp);
             } else {
@@ -329,6 +338,25 @@ public abstract class MiningTool extends ToolBase implements IUpgradableItem {
 
             Minecraft.getMinecraft().getNetHandler().addToSendQueue(
                     new C07PacketPlayerDigging(2, x, y, z, Minecraft.getMinecraft().objectMouseOver.sideHit));
+        }
+    }
+
+    /** Harvests ice without leaving water behind, which would flood the mined area. */
+    private static void harvestIce(World world, EntityPlayer player, Block block, int x, int y, int z, int meta) {
+        player.addStat(StatList.mineBlockStatArray[Block.getIdFromBlock(block)], 1);
+        player.addExhaustion(0.025F);
+        boolean silk = EnchantmentHelper.getSilkTouchModifier(player)
+                && block.canSilkHarvest(world, player, x, y, z, meta);
+        int fortune = silk ? 0 : EnchantmentHelper.getFortuneModifier(player);
+        ArrayList<ItemStack> drops = new ArrayList<>();
+        if (silk) drops.add(new ItemStack(block, 1, meta));
+        else drops = block.getDrops(world, x, y, z, meta, fortune);
+        float chance = ForgeEventFactory
+                .fireBlockHarvesting(drops, world, block, x, y, z, meta, fortune, 1F, silk, player);
+        if (!world.getGameRules().getGameRuleBooleanValue("doTileDrops")) return;
+        for (ItemStack drop : drops) {
+            if (world.rand.nextFloat() <= chance)
+                world.spawnEntityInWorld(new EntityItem(world, x + 0.5, y + 0.5, z + 0.5, drop));
         }
     }
 
