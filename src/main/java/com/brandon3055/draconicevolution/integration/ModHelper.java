@@ -1,5 +1,6 @@
 package com.brandon3055.draconicevolution.integration;
 
+import net.minecraft.block.Block;
 import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.Item;
@@ -24,6 +25,7 @@ public class ModHelper {
     private static final boolean isAvaritiaInstalled;
     private static final boolean isGregTechInstalled;
     private static final boolean isAE2Installed;
+    private static final boolean isLittleTilesInstalled;
 
     public static boolean isGTNHLibLoaded;
     public static boolean isHodgepodgeLoaded;
@@ -31,6 +33,7 @@ public class ModHelper {
 
     private static Item cleaver;
     private static Item avaritiaSword;
+    private static Block littleTiles;
 
     private static Class<?> AE2FItem;
 
@@ -39,6 +42,7 @@ public class ModHelper {
         isAvaritiaInstalled = Loader.isModLoaded("Avaritia");
         isGregTechInstalled = Loader.isModLoaded("gregtech_nh");
         isAE2Installed = Loader.isModLoaded("appliedenergistics2");
+        isLittleTilesInstalled = Loader.isModLoaded("littletiles");
         isGTNHLibLoaded = Loader.isModLoaded("gtnhlib");
         isHodgepodgeLoaded = Loader.isModLoaded("hodgepodge");
         isBackhandLoaded = Loader.isModLoaded("backhand");
@@ -65,6 +69,13 @@ public class ModHelper {
 
         return avaritiaSword != null && player.getHeldItem() != null
                 && player.getHeldItem().getItem().equals(avaritiaSword);
+    }
+
+    public static boolean isLittleTiles(Block block) {
+        if (!isLittleTilesInstalled) return false;
+        else if (littleTiles == null) littleTiles = GameRegistry.findBlock("littletiles", "BlockLittleTiles");
+
+        return block == littleTiles;
     }
 
     public static float applyModDamageAdjustments(ArmorSummary summary, LivingAttackEvent event) {
