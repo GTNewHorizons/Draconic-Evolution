@@ -22,6 +22,7 @@ import net.minecraft.tileentity.TileEntity;
 import net.minecraftforge.common.ForgeHooks;
 
 import com.brandon3055.draconicevolution.common.utils.ItemNBTHelper;
+import com.brandon3055.draconicevolution.integration.ModHelper;
 import com.gtnewhorizon.gtnhlib.geometry.CubeIterator;
 
 import crazypants.enderio.machine.obelisk.xp.TileExperienceObelisk;
@@ -298,7 +299,8 @@ public class TileDissEnchanter extends TileEntity implements ISidedInventory {
     @Override
     public boolean isItemValidForSlot(int i, ItemStack itemstack) {
         return i == 1 ? itemstack.getItem().equals(Items.book)
-                : i == 0 ? EnchantmentHelper.getEnchantments(itemstack).size() != 0 : false;
+                : i == 0 ? EnchantmentHelper.getEnchantments(itemstack).size() != 0
+                        && !ModHelper.isGregTechEnchantmentItem(itemstack) : false;
     }
 
     @Override
