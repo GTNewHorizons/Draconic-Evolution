@@ -71,7 +71,7 @@ public class ParticleGenerator extends BlockDE implements ITileEntityProvider {
             if (tile instanceof TileParticleGenerator particleGenerator) {
                 particleGenerator.toggleInverted();
             }
-        } else {
+        } else if (!world.isRemote) {
             FMLNetworkHandler.openGui(player, DraconicEvolution.instance, GuiHandler.GUIID_PARTICLEGEN, world, x, y, z);
         }
         return true;

@@ -5,7 +5,7 @@ import static com.gtnewhorizon.gtnhlib.util.numberformatting.NumberFormatUtil.fo
 import java.util.ArrayList;
 import java.util.List;
 
-import net.minecraft.client.gui.GuiScreen;
+import net.minecraft.client.gui.inventory.GuiContainer;
 import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.util.StatCollector;
 
@@ -14,21 +14,26 @@ import org.lwjgl.input.Mouse;
 
 import com.brandon3055.draconicevolution.client.handler.ResourceHandler;
 import com.brandon3055.draconicevolution.client.utils.GuiHelper;
+import com.brandon3055.draconicevolution.common.container.ContainerButtonScreen;
 import com.brandon3055.draconicevolution.common.tileentities.gates.TileGate;
 
 /**
  * Created by Brandon on 30/6/2015.
  */
-public class GUIFlowGate extends GuiScreen {
+public class GUIFlowGate extends GuiContainer {
 
     public TileGate tile;
 
     public GUIFlowGate(TileGate gate) {
+        super(new ContainerButtonScreen(gate));
         this.tile = gate;
+        this.xSize = 197;
+        this.ySize = 88;
     }
 
     @Override
     public void initGui() {
+        super.initGui();
         int guiLeft = (width / 2) - (197 / 2);
         int guiTop = (height / 2) - (88 / 2);
         buttonList.clear();
@@ -41,12 +46,11 @@ public class GUIFlowGate extends GuiScreen {
     }
 
     @Override
-    public void drawScreen(int x, int y, float pt) {
+    protected void drawGuiContainerBackgroundLayer(float pt, int x, int y) {
         int guiLeft = (width / 2) - (197 / 2);
         int guiCrt = (width / 2);
         int guiTop = (height / 2) - (88 / 2);
 
-        drawDefaultBackground();
         ResourceHandler.bindResource("textures/gui/ToolConfig.png");
         drawTexturedModalRect(guiLeft, guiTop, 0, 0, 198, 89);
         fontRendererObj.drawString(
@@ -106,8 +110,16 @@ public class GUIFlowGate extends GuiScreen {
                     0xFFFFFF);
 
             ResourceHandler.bindResource("textures/gui/Widgets.png");
-            super.drawScreen(x, y, pt);
+        }
+    }
 
+    @Override
+    public void drawScreen(int x, int y, float pt) {
+        super.drawScreen(x, y, pt);
+        int guiLeft = (width / 2) - (197 / 2);
+        int guiTop = (height / 2) - (88 / 2);
+
+        if (!tile.flowOverridden) {
             List<String> hoverText = new ArrayList<String>();
             boolean shift = Keyboard.isKeyDown(Keyboard.KEY_LSHIFT) || Keyboard.isKeyDown(Keyboard.KEY_RSHIFT);
             boolean ctrl = Keyboard.isKeyDown(Keyboard.KEY_LCONTROL) || Keyboard.isKeyDown(Keyboard.KEY_RCONTROL);
@@ -202,12 +214,5 @@ public class GUIFlowGate extends GuiScreen {
     @Override
     public boolean doesGuiPauseGame() {
         return false;
-    }
-
-    protected void keyTyped(char p_73869_1_, int key) {
-        if (key == 1 || key == this.mc.gameSettings.keyBindInventory.getKeyCode()) {
-            this.mc.displayGuiScreen(null);
-            this.mc.setIngameFocus();
-        }
     }
 }

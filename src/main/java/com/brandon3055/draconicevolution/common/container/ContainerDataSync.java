@@ -49,7 +49,12 @@ public abstract class ContainerDataSync extends Container {
     }
 
     /**
-     * Called when a packet is received from ether the client or the server
+     * Called on the client when a packet is received from the server
      */
-    public abstract void receiveSyncData(int index, int value);
+    public void receiveSyncData(int index, int value) {}
+
+    /**
+     * Called on the server when a packet is received from the client
+     */
+    public void receiveClientData(int index, int value) {}
 }

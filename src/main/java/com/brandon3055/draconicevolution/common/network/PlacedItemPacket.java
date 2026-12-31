@@ -10,6 +10,7 @@ import net.minecraftforge.event.world.BlockEvent;
 
 import com.brandon3055.draconicevolution.common.ModBlocks;
 import com.brandon3055.draconicevolution.common.tileentities.TilePlacedItem;
+import com.brandon3055.draconicevolution.common.utils.PlayerUtils;
 
 import cpw.mods.fml.common.network.simpleimpl.IMessage;
 import cpw.mods.fml.common.network.simpleimpl.IMessageHandler;
@@ -61,6 +62,11 @@ public class PlacedItemPacket implements IMessage {
             int z = message.blockZ + dir.offsetZ;
             World world = ctx.getServerHandler().playerEntity.worldObj;
             EntityPlayer player = ctx.getServerHandler().playerEntity;
+
+            if (!PlayerUtils.canReachBlock(player, message.blockX, message.blockY, message.blockZ)
+                    || !world.blockExists(x, y, z)) {
+                return null;
+            }
 
             if (!world.isAirBlock(x, y, z) || player.getHeldItem() == null
                     || !ModBlocks.isEnabled(ModBlocks.placedItem))
