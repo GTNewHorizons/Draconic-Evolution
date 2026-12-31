@@ -6,6 +6,8 @@ import java.util.List;
 import net.minecraft.client.gui.inventory.GuiContainer;
 import net.minecraft.item.ItemStack;
 
+import com.brandon3055.draconicevolution.client.gui.GUIFlowGate;
+import com.brandon3055.draconicevolution.client.gui.GUIParticleGenerator;
 import com.brandon3055.draconicevolution.client.gui.GUIUpgradeModifier;
 import com.brandon3055.draconicevolution.client.gui.componentguis.GUIManual;
 import com.brandon3055.draconicevolution.client.gui.componentguis.GUIToolConfig;
@@ -21,7 +23,10 @@ public class DENEIGuiHandler implements INEIGuiHandler {
 
     public VisiblityData modifyVisiblity(GuiContainer gui, VisiblityData currentVisibility) {
         if (gui instanceof GUIUpgradeModifier && ((GUIUpgradeModifier) gui).inUse) currentVisibility.showNEI = false;
-        else if (gui instanceof GUIToolConfig || gui instanceof GUIManual) currentVisibility.showNEI = false;
+        else if (gui instanceof GUIToolConfig || gui instanceof GUIManual
+                || gui instanceof GUIFlowGate
+                || gui instanceof GUIParticleGenerator)
+            currentVisibility.showNEI = false;
         return currentVisibility;
     }
 

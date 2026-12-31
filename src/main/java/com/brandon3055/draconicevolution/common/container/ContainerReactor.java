@@ -122,8 +122,12 @@ public class ContainerReactor extends ContainerDataSync {
     }
 
     @Override
-    public boolean canInteractWith(EntityPlayer player) { // todo (the chest thing)
-        return true;
+    public boolean canInteractWith(EntityPlayer player) {
+        // The screen also opens from the parts around the core
+        double range = TileReactorCore.MAXIMUM_PART_DISTANCE + 8;
+        return player.worldObj == core.getWorldObj()
+                && player.getDistanceSq(core.xCoord + 0.5, core.yCoord + 0.5, core.zCoord + 0.5) < range * range
+                && player.worldObj.getTileEntity(core.xCoord, core.yCoord, core.zCoord) == core;
     }
 
     @Override
@@ -173,9 +177,6 @@ public class ContainerReactor extends ContainerDataSync {
         } else if (index == 11) {
             core.fuelUseRate = value / 1000000D;
         }
-        if (index == 20) {
-            core.processButtonPress(value);
-        }
         if (index == 99) {
             removeFuelSlots();
         } else if (index == 98) {
@@ -184,8 +185,19 @@ public class ContainerReactor extends ContainerDataSync {
     }
 
     @Override
+    public void receiveClientData(int index, int value) {
+        if (index == 20) {
+            core.processButtonPress(value);
+        }
+    }
+
+    @Override
     public ItemStack slotClick(int slot, int button, int mode, EntityPlayer player) {
-        if (slot == 37 && player.inventory.getItemStack() == null) {
+        // The fuel slots go away when the reactor starts
+        if (slot >= inventorySlots.size()) return null;
+        if (slot == 37 && core.reactorState == ReactorState.OFFLINE
+                && player.inventory.getItemStack() == null
+                && ioSlots.getStackInSlot(1) == null) {
             if (core.reactorFuel / ingotFuelAmount >= 64) {
                 int stackSize = core.reactorFuel / blockFuelAmount;
                 stackSize = Math.min(64, stackSize);
