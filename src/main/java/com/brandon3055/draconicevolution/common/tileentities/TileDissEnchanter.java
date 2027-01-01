@@ -308,7 +308,7 @@ public class TileDissEnchanter extends TileEntity implements ISidedInventory {
 
     @Override
     public boolean canInsertItem(int slot, ItemStack item, int side) {
-        return true;
+        return isItemValidForSlot(slot, item);
     }
 
     @Override
