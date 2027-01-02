@@ -313,6 +313,18 @@ public class TileParticleGenerator extends TileEntity implements IDEPeripheral {
         beamYaw = compound.getFloat("beam_yaw");
         beamLength = compound.getFloat("beam_length");
         beamRotation = compound.getFloat("beam_rotation");
+        limitSettings();
+    }
+
+    /** Keeps the settings in the same ranges as the screen. */
+    public void limitSettings() {
+        randomRed = limit(randomRed, 0, 255);
+        randomGreen = limit(randomGreen, 0, 255);
+        randomBlue = limit(randomBlue, 0, 255);
+        life = limit(life, 0, 1000);
+        randomLife = limit(randomLife, 0, 1000);
+        spawnRate = limit(spawnRate, 1, 200);
+        selectedParticle = limit(selectedParticle, 1, MAXIMUM_PARTICLE_INDEX);
     }
 
     @SideOnly(Side.CLIENT)

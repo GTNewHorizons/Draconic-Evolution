@@ -9,6 +9,7 @@ import com.brandon3055.draconicevolution.client.gui.componentguis.GUIManual;
 import com.brandon3055.draconicevolution.client.gui.componentguis.GUIReactor;
 import com.brandon3055.draconicevolution.client.gui.componentguis.GUIToolConfig;
 import com.brandon3055.draconicevolution.common.container.ContainerAdvTool;
+import com.brandon3055.draconicevolution.common.container.ContainerButtonScreen;
 import com.brandon3055.draconicevolution.common.container.ContainerDislocatorInhibitor;
 import com.brandon3055.draconicevolution.common.container.ContainerDissEnchanter;
 import com.brandon3055.draconicevolution.common.container.ContainerDraconiumChest;
@@ -79,6 +80,16 @@ public class GuiHandler implements IGuiHandler {
             case GUIID_GRINDER -> {
                 if (tile instanceof TileGrinder grinder) {
                     return new ContainerGrinder(player.inventory, grinder);
+                }
+            }
+            case GUIID_PARTICLEGEN -> {
+                if (tile instanceof TileParticleGenerator) {
+                    return new ContainerButtonScreen(tile);
+                }
+            }
+            case GUIID_FLOW_GATE -> {
+                if (tile instanceof TileGate) {
+                    return new ContainerButtonScreen(tile);
                 }
             }
             case GUIID_PLAYERDETECTOR -> {
